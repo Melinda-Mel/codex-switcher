@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# cx —— Codex 国产模型切换器
+# 用途：在 GPT（你的 ChatGPT 账号）和多家国产模型之间一键切换
+# 注意：切换后需完全退出并重启 Codex（Cmd+Q，不是关窗口）才生效
+
+set -uo pipefail
+
+CONFIG="${CODEX_HOME:-$HOME/.codex}/config.toml"
+CACHE="${CODEX_HOME:-$HOME/.codex}/models_cache.json"
+CATALOG_DIR="${CODEX_HOME:-$HOME/.codex}/catalogs"
+
+# 各家默认型号（如需改用旗舰版，改这里的 MODEL 即可）
+PROVIDER_GLM="zai";       MODEL_GLM="glm-5.3-flash"
+PROVIDER_DS="deepseek";   MODEL_DS="deepseek-v4-flash"
+PROVIDER_MM="minimax";    MODEL_MM="MiniMax-M3"
+PROVIDER_QWEN="dashscope";MODEL_QWEN="qwen3-coder-flash"
+
+show_usage() {
+  cat <<'EOF'
+用法: cx [命令]
+  cx gpt    切回 GPT（你的 ChatGPT 账号，默认，完全不动）
+  cx glm    切到 智谱 GLM
+  cx ds     切到 DeepSeek
+  cx mm     切到 MiniMax
+  cx qwen   切到 通义千问（阿里云百炼）
+  cx now    查看当前使用的通道
+  cx check  体检：检测所有已配置的国产 key 是否有效、余额是否充足
+EOF
+}
+
+# 从 config.toml 提取某个 provider 的 base_url / token
+extract_field() {
+  local prov="$1" field="$2"
+  awk -v p="[model_providers.${prov}]" -v f="${field}" '
+    $0 == p {inblk=1; next}
+    inblk && /^\[/ {exit}
+    inblk && index($0, f" ") == 1 {
+      s=$0; sub(/^[^=]*= */,"",s); gsub(/"/,"",s); print s; exit
+    }
+  ' "$CONFIG"
+}
+
+do_switch() {
+  local provider="$1" model="$2" catalog="$3" label="$4"
+  [ -f "$CONFIG" ] || { echo "❌ 找不到配置文件: $CONFIG"; echo "   请先安装 Codex（ChatGPT 桌面版或 codex CLI）"; exit 1; }
+
+  cp "$CONFIG" "$CONFIG.bak-switch"
+
+  local filtered
+  filtered=$(mktemp)
+  grep -v -E '^(model_provider|model|model_catalog_json)[[:space:]]*=' "$CONFIG" > "$filtered"
+
+  {
+    [ -n "$model" ] && printf 'model = "%s"\n' "$model"
+    [ -n "$provider" ] && printf 'model_provider = "%s"\n' "$provider"
+    [ -n "$catalog" ] && printf 'model_catalog_json = "%s"\n' "$catalog"
+    cat "$filtered"
+  } > "$CONFIG"
+  rm -f "$filtered"
+
+  rm -f "$CACHE"
+
+  echo "✅ 已切换到 $label"
+  [ -n "$catalog" ] && echo "→ 模型下拉框将显示该家的型号清单"
+  echo "→ 请完全退出并重启 Codex（Cmd+Q）后生效"
+}
+
+cmd_now() {
+  local p m c
+  p=$(grep -m1 '^model_provider[[:space:]]*=' "$CONFIG" 2>/dev/null | sed 's/.*=[[:space:]]*"\(.*\)".*/\1/')
+  m=$(grep -m1 '^model[[:space:]]*=' "$CONFIG" 2>/dev/null | sed 's/.*=[[:space:]]*"\(.*\)".*/\1/')
+  c=$(grep -m1 '^model_catalog_json[[:space:]]*=' "$CONFIG" 2>/dev/null | sed 's/.*=[[:space:]]*"\(.*\)".*/\1/')
+  echo "当前通道: ${p:-GPT（默认）}${m:+ / 模型: $m}"
+  echo "模型目录: ${c:-无（用官方默认列表）}"
+}
+
+cmd_check() {
+  echo "开始体检（检测已配置的国产模型 key）..."
+  echo "-----------------------------------------"
+  local any=0
+  check_one() {
+    local prov="$1" name="$2" model="$3"
+    local url token ep
+    url=$(extract_field "$prov" "base_url")
+    token=$(extract_field "$prov" "experimental_bearer_token")
+    [ -n "$token" ] || { echo "⚪ $name: 未配置，跳过"; return; }
+    any=1
+    ep="${url%/}/responses"
+    local code body
+    body=$(curl -sS -m 20 -w '\n__HTTP__:%{http_code}' "$ep" \
+      -H "Authorization: Bearer $token" -H "Content-Type: application/json" \
+      -d "{\"model\":\"$model\",\"input\":\"回复:好\"}" 2>/dev/null)
+    code=$(printf '%s' "$body" | sed -n 's/.*__HTTP__:\([0-9]*\).*/\1/p')
+    case "$code" in
+      200) echo "✅ $name: key 有效，可正常使用";;
+      401) echo "❌ $name: key 无效（可能复制漏了字符），请重新完整复制";;
+      402|403) echo "⚠️  $name: 余额不足或无权限（HTTP $code），请去平台充值后重试";;
+      429) echo "⚠️  $name: 请求太频繁（限流），稍后再试";;
+      *)   echo "⚠️  $name: 连接异常（HTTP ${code:-无响应}），请检查网络/代理";;
+    esac
+  }
+  check_one "$PROVIDER_GLM"   "智谱 GLM"  "$MODEL_GLM"
+  check_one "$PROVIDER_DS"    "DeepSeek"  "$MODEL_DS"
+  check_one "$PROVIDER_MM"    "MiniMax"   "$MODEL_MM"
+  check_one "$PROVIDER_QWEN"  "通义千问"  "$MODEL_QWEN"
+  echo "-----------------------------------------"
+  [ "$any" = "1" ] && echo "体检完成。绿色✅可放心用，红色❌请按提示处理。"
+}
+
+case "${1:-}" in
+  gpt)  do_switch "" "" "" "GPT（ChatGPT 账号，默认）";;
+  glm)  do_switch "$PROVIDER_GLM" "$MODEL_GLM" "$CATALOG_DIR/zai.json" "智谱 GLM";;
+  ds)   do_switch "$PROVIDER_DS" "$MODEL_DS" "$CATALOG_DIR/deepseek.json" "DeepSeek";;
+  mm)   do_switch "$PROVIDER_MM" "$MODEL_MM" "$CATALOG_DIR/minimax.json" "MiniMax";;
+  qwen) do_switch "$PROVIDER_QWEN" "$MODEL_QWEN" "$CATALOG_DIR/dashscope.json" "通义千问";;
+  now)  cmd_now;;
+  check) cmd_check;;
+  ""|-h|--help|help) show_usage;;
+  *)  echo "不认识的命令: $1"; echo; show_usage; exit 1;;
+esac

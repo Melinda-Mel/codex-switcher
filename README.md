@@ -65,7 +65,7 @@ cx check  # 体检所有 key
 | 平台 | 接入方式 | 默认型号（推荐档） |
 |---|---|---|
 | **智谱 GLM** | 官方原生 | glm-5.3-flash |
-| **DeepSeek** | 官方原生 | deepseek-v4-flash |
+| **DeepSeek** | 官方原生 | deepseek-flash（V4.1 Flash） |
 | **MiniMax** | 官方原生 | MiniMax-M3（1M 超长上下文） |
 | **通义千问** | 官方原生 | qwen3-coder-flash |
 

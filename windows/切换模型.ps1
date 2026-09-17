@@ -10,7 +10,7 @@ $cache = Join-Path $env:USERPROFILE ".codex\models_cache.json"
 
 $providers = @(
   @{ key="zai";      name="智谱 GLM"; base="https://open.bigmodel.cn/api/v1"; model="glm-5.3-flash"; cat="zai.json" },
-  @{ key="deepseek"; name="DeepSeek"; base="https://api.deepseek.com/";       model="deepseek-v4-flash"; cat="deepseek.json" },
+  @{ key="deepseek"; name="DeepSeek"; base="https://api.deepseek.com/";       model="deepseek-flash"; cat="deepseek.json" },
   @{ key="minimax";  name="MiniMax";  base="https://api.minimaxi.com/v1";     model="MiniMax-M3";       cat="minimax.json" },
   @{ key="dashscope";name="通义千问"; base="https://dashscope.aliyuncs.com/compatible-mode/v1"; model="qwen3-coder-flash"; cat="dashscope.json" }
 )
@@ -106,7 +106,7 @@ $topProvider = ""; $topModel = ""; $topCatalog = ""
 switch ($ch) {
   "g" { $topProvider = ""; $topModel = ""; $topCatalog = "" }
   "1" { $topProvider = "zai"; $topModel = "glm-5.3-flash"; $topCatalog = Join-Path $catalogDir "zai.json" }
-  "2" { $topProvider = "deepseek"; $topModel = "deepseek-v4-flash"; $topCatalog = Join-Path $catalogDir "deepseek.json" }
+  "2" { $topProvider = "deepseek"; $topModel = "deepseek-flash"; $topCatalog = Join-Path $catalogDir "deepseek.json" }
   "3" { $topProvider = "minimax"; $topModel = "MiniMax-M3"; $topCatalog = Join-Path $catalogDir "minimax.json" }
   "4" { $topProvider = "dashscope"; $topModel = "qwen3-coder-flash"; $topCatalog = Join-Path $catalogDir "dashscope.json" }
   default { Write-Host "无效选择"; pause; exit 1 }

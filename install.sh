@@ -88,7 +88,7 @@ for prov in "${SELECTED[@]}"; do
       echo "${C_BOLD}DeepSeek${C_RESET}"
       echo "  申请 key：打开 https://platform.deepseek.com → 左侧「API Keys」→ 创建并复制"
       echo "  充值：顶部「充值」入口，最低充 1 元即可体验"
-      TEST_MODEL="deepseek-v4-flash";;
+      TEST_MODEL="deepseek-flash";;
     minimax)
       echo "${C_BOLD}MiniMax${C_RESET}"
       echo "  申请 key：打开 https://platform.minimaxi.com →「接口密钥 / API Keys」→ 创建并复制"

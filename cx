@@ -11,7 +11,7 @@ CATALOG_DIR="${CODEX_HOME:-$HOME/.codex}/catalogs"
 
 # 各家默认型号（如需改用旗舰版，改这里的 MODEL 即可）
 PROVIDER_GLM="zai";       MODEL_GLM="glm-5.3-flash"
-PROVIDER_DS="deepseek";   MODEL_DS="deepseek-v4-flash"
+PROVIDER_DS="deepseek";   MODEL_DS="deepseek-flash"
 PROVIDER_MM="minimax";    MODEL_MM="MiniMax-M3"
 PROVIDER_QWEN="dashscope";MODEL_QWEN="qwen3-coder-flash"
 

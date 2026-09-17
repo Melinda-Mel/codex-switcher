@@ -1,9 +1,9 @@
 {
   "models": [
     {
-      "slug": "deepseek-v4-flash",
-      "display_name": "DeepSeek V4 Flash（推荐）",
-      "description": "快速版，最便宜，日常写代码首选",
+      "slug": "deepseek-flash",
+      "display_name": "DeepSeek V4.1 Flash（推荐）",
+      "description": "最新架构，比 V4 Pro 更强、更快、更便宜，原生支持看图",
       "default_reasoning_level": "high",
       "supported_reasoning_levels": [
         {
@@ -49,7 +49,7 @@
       "supports_search_tool": false,
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
-      "base_instructions": "You are Codex, a coding agent powered by deepseek-v4-flash. Collaborate with the user on their coding tasks.",
+      "base_instructions": "You are Codex, a coding agent powered by deepseek-flash (DeepSeek V4.1 Flash). Collaborate with the user on their coding tasks.",
       "tool_mode": "code_mode_only",
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
@@ -60,8 +60,8 @@
     },
     {
       "slug": "deepseek-v4-pro",
-      "display_name": "DeepSeek V4 Pro（推荐）",
-      "description": "旗舰版，推理最强，硬骨头任务用它",
+      "display_name": "DeepSeek V4 Pro",
+      "description": "官方保留的旗舰档，计费不变；需要时可选",
       "default_reasoning_level": "high",
       "supported_reasoning_levels": [
         {

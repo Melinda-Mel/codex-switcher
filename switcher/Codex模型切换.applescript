@@ -6,7 +6,7 @@ on run
 	end try
 
 	set channelList to {"GPT（默认）", "智谱 GLM", "DeepSeek", "MiniMax", "通义千问"}
-	set picked to choose from list channelList with title "Codex 模型切换" with prompt "当前：" & currentInfo & return & "选择要切换到的通道：" default items {"GPT（默认）"}
+	set picked to choose from list channelList with title "Codex 模型切换" with prompt currentInfo & return & "选择要切换到的通道：" default items {"GPT（默认）"}
 	if picked is false then return
 	set pick to item 1 of picked
 

@@ -4,21 +4,31 @@
 
 GPT 额度用完、任务没跑完？把 Codex 接到国产模型上接着干。这个工具帮你**一键搞定**，全程不碰你原来的 GPT 通道、不动你的账号、key 只存你自己电脑里。
 
----
-
-## ✨ 它解决什么问题
-
-- Codex 的模型下拉框只能选 OpenAI 自家的模型，切不了国产模型
-- 手动改配置、找各家端点、踩协议和报错的坑，普通人搞不定
-- 市面上某些"中转"工具会把你的**全部流量和登录凭证**劫持过去，有安全风险
-
-**Codex-Switcher 走的是 Codex 官方原生的多模型接口**：每家模型一个独立通道、独立 key，GPT 用你的 ChatGPT 账号，国产模型用各自的 API Key，**互不接触、互不影响**。
+<img src="docs/images/switch-dialog.png" width="430" alt="双击桌面图标后看到的切换窗口：列出 GPT、智谱 GLM、DeepSeek、MiniMax、通义千问，选一个点「好」">
 
 ---
 
-## 🚀 一键安装（macOS / Linux）
+## ⬇️ 直接下载（不想碰命令行的，看这里）
 
-打开「终端」（找不到就用搜索：Mac 按 `Command + 空格` 唤起搜索框、Windows 按 `Win` 键，输入「终端」两个字），粘贴这一行，回车：
+**macOS 用户 → [点我下载安装包](https://github.com/Melinda-Mel/codex-switcher/raw/main/dist/codex-switcher-macos.zip)**（16 KB，就一个压缩包）
+
+下载后三步：
+
+1. 双击解压，得到一个文件夹
+2. 对着里面的 **`双击安装.command`** 点**右键 → 打开** → 弹窗里再点一次**打开**
+   （第一次必须这样，macOS 对下载的脚本会先拦一下，之后就正常双击了）
+3. 会弹出一个黑窗口，一步步问你：接哪几家、key 贴哪里。它会告诉你**去哪申请、去哪充值**，并**当场帮你验证 key** 是真有效、还是复制错了、还是余额不够
+
+> 装完桌面上会多一个「Codex模型切换」图标，双击就能切。
+> 包里也带了 `使用说明.txt`，以及一键卸载的 `uninstall.sh`（随时能还原）。
+
+Windows 用户看下面「平台支持」一节。
+
+---
+
+## 🚀 一行命令安装（macOS / Linux）
+
+习惯用终端的，打开「终端」（找不到就用搜索：Mac 按 `Command + 空格` 唤起搜索框，输入「终端」两个字），粘贴这一行，回车：
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Melinda-Mel/codex-switcher/main/install.sh)"
@@ -46,7 +56,12 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Melinda-Mel/codex-switch
 
 切换后**完全退出再重开 Codex**（macOS 按 `Cmd+Q`，不是关窗口）即可生效。
 
-终端命令速查：
+命令行速查（桌面双击版够用，这些是给习惯敲命令的人）：
+
+<img src="docs/images/cli-usage.png" width="620" alt="命令行用法：cx gpt / cx glm / cx ds / cx mm / cx qwen / cx now / cx check">
+
+<details>
+<summary>点开复制命令</summary>
 
 ```bash
 cx glm    # 智谱 GLM
@@ -57,6 +72,8 @@ cx gpt    # 切回 GPT（默认）
 cx now    # 看当前通道
 cx check  # 体检所有 key
 ```
+
+</details>
 
 ---
 

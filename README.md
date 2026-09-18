@@ -1,14 +1,19 @@
 # Codex-Switcher
 
-> 让 Codex 用上国产模型：**双击一下，GPT 和 智谱 / DeepSeek / MiniMax / 通义千问 随便切。**
+**让 Codex 用上国产模型：双击一下，GPT 和 智谱 / DeepSeek / MiniMax / 通义千问 随便切。**
+**One-click model switcher for Codex — switch between GPT and Chinese LLMs (Zhipu / DeepSeek / MiniMax / Qwen).**
 
-GPT 额度用完、任务没跑完？把 Codex 接到国产模型上接着干。这个工具帮你**一键搞定**，全程不碰你原来的 GPT 通道、不动你的账号、key 只存你自己电脑里。
+[简体中文](#中文) · [English](#english)
 
-<img src="docs/images/switch-dialog.png" width="430" alt="双击桌面图标后看到的切换窗口：列出 GPT、智谱 GLM、DeepSeek、MiniMax、通义千问，选一个点「好」">
+<img src="docs/images/switch-dialog.png" width="430" alt="双击桌面图标后看到的切换窗口：列出 GPT、智谱 GLM、DeepSeek、MiniMax、通义千问，选一个点「好」 / The switcher dialog: pick GPT, Zhipu GLM, DeepSeek, MiniMax or Qwen">
 
 ---
 
-## ⬇️ 直接下载（不想碰命令行的，看这里）
+## 中文
+
+GPT 额度用完、任务没跑完？把 Codex 接到国产模型上接着干。这个工具帮你**一键搞定**，全程不碰你原来的 GPT 通道、不动你的账号、key 只存你自己电脑里。
+
+### ⬇️ 直接下载（不想碰命令行的，看这里）
 
 **macOS 用户 → [点我下载安装包](https://github.com/Melinda-Mel/codex-switcher/raw/main/dist/codex-switcher-macos.zip)**（16 KB，就一个压缩包）
 
@@ -24,9 +29,7 @@ GPT 额度用完、任务没跑完？把 Codex 接到国产模型上接着干。
 
 Windows 用户看下面「平台支持」一节。
 
----
-
-## 🚀 一行命令安装（macOS / Linux）
+### 🚀 一行命令安装（macOS / Linux）
 
 习惯用终端的，打开「终端」（找不到就用搜索：Mac 按 `Command + 空格` 唤起搜索框，输入「终端」两个字），粘贴这一行，回车：
 
@@ -44,9 +47,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Melinda-Mel/codex-switch
 
 > Windows 用户：下载仓库里的 `windows/` 文件夹，双击 `切换模型.bat` 即可，功能一样。
 
----
-
-## 🎮 怎么用（三句话）
+### 🎮 怎么用（三句话）
 
 | 你想做的事 | 怎么做 |
 |---|---|
@@ -75,9 +76,7 @@ cx check  # 体检所有 key
 
 </details>
 
----
-
-## 🧩 支持哪些模型
+### 🧩 支持哪些模型
 
 | 平台 | 接入方式 | 默认型号（推荐档） |
 |---|---|---|
@@ -89,9 +88,7 @@ cx check  # 体检所有 key
 > 小贴士：**通义千问 = Qwen = 阿里云百炼 = DashScope**，都是同一家，别在阿里云官网迷路。
 > 每家的旗舰版（如 glm-5.3、deepseek-v4-pro、qwen3-coder-plus）也都支持，遇到硬骨头任务可在 Codex 界面的模型下拉框里自己点选升级。
 
----
-
-## 🛡️ 安全说明
+### 🛡️ 安全说明
 
 - **key 只写进你本机**的 `~/.codex/config.toml`，并把文件权限设为"仅本人可读"
 - **绝不**收集、上传你的任何 key 或登录凭证
@@ -99,9 +96,7 @@ cx check  # 体检所有 key
 - 全程只动你机器上的配置，**不碰你的 ChatGPT 账号登录状态**
 - 一键卸载：`bash uninstall.sh`，还原到安装前的状态
 
----
-
-## 🖥️ 平台支持
+### 🖥️ 平台支持
 
 | 系统 | 形态 |
 |---|---|
@@ -109,14 +104,115 @@ cx check  # 体检所有 key
 | Windows 10/11 | ✅ 双击 `切换模型.bat`（PowerShell 版） |
 | Linux | ✅ `cx` 命令 |
 
----
-
-## ❓ 遇到问题
+### ❓ 遇到问题
 
 先看 [docs/FAQ.md](docs/FAQ.md)（401 报错、切换后模型没变、下拉框不显示、连接超时等常见问题都有答案）。还没解决就提 [Issue](https://github.com/Melinda-Mel/codex-switcher/issues)。
 
----
-
-## 📄 许可
+### 📄 许可
 
 MIT License，见 [LICENSE](LICENSE)。
+
+---
+
+## English
+
+Out of GPT quota with a task half-finished? Point Codex at a Chinese model and keep going. This tool does it in **one click** — it never touches your existing GPT channel, never touches your account, and your API keys stay on your own machine.
+
+### ⬇️ Download (no command line needed)
+
+**macOS → [Download the installer](https://github.com/Melinda-Mel/codex-switcher/raw/main/dist/codex-switcher-macos.zip)** (16 KB zip)
+
+Three steps after downloading:
+
+1. Double-click to unzip — you get a folder
+2. **Right-click** the file named `双击安装.command` ("double-click to install") → **Open**, then click **Open** again in the dialog
+   (macOS blocks downloaded scripts the first time — after that a normal double-click works)
+3. A terminal window opens and walks you through it: which providers to connect, where to paste each key. It tells you **where to sign up and where to top up**, and **validates every key on the spot** — valid ✅ / typo in the key ❌ / insufficient balance ⚠️
+
+> You'll get a "Codex模型切换" (Codex Model Switcher) icon on your Desktop — double-click it to switch.
+> The zip also ships `使用说明.txt` (a Chinese readme) and `uninstall.sh` for a clean one-command removal.
+
+Windows users: see **Platform support** below.
+
+### 🚀 One-line install (macOS / Linux)
+
+Open Terminal and paste:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/Melinda-Mel/codex-switcher/main/install.sh)"
+```
+
+Then just follow the prompts. It will:
+
+1. **Back up** your existing config first
+2. Ask which providers you want (multi-select)
+3. Give you clear instructions on **where to get a key and where to top up** for each one
+4. Validate the key you paste, on the spot — valid ✅ / typo ❌ / insufficient balance ⚠️
+5. Install the `cx` command, the model menu, and (on macOS) the desktop double-click switcher
+
+> Windows users: grab the `windows/` folder from this repo and double-click `切换模型.bat` — same features.
+
+### 🎮 How to use (three lines)
+
+| What you want | What to do |
+|---|---|
+| Use a Chinese model | Double-click "Codex模型切换" → pick a provider → click "restart Codex now" (or run `cx ds` in Terminal) |
+| Switch back to GPT | Same thing, pick GPT (or run `cx gpt`) |
+| See which one is active | `cx now` in Terminal; health-check every key with `cx check` |
+
+**After switching, fully quit and relaunch Codex** (`Cmd+Q` on macOS — closing the window is not enough). The config is only read at startup.
+
+CLI cheat sheet:
+
+<img src="docs/images/cli-usage.png" width="620" alt="CLI usage: cx gpt / cx glm / cx ds / cx mm / cx qwen / cx now / cx check">
+
+<details>
+<summary>Click to copy the commands</summary>
+
+```bash
+cx glm    # Zhipu GLM
+cx ds     # DeepSeek
+cx mm     # MiniMax
+cx qwen   # Alibaba Qwen
+cx gpt    # back to GPT (default)
+cx now    # show the active channel
+cx check  # health-check every key
+```
+
+</details>
+
+### 🧩 Supported models
+
+| Provider | How it connects | Default model (recommended) |
+|---|---|---|
+| **Zhipu GLM** | Official API | glm-5.3-flash |
+| **DeepSeek** | Official API | deepseek-flash (V4.1 Flash) |
+| **MiniMax** | Official API | MiniMax-M3 (1M context) |
+| **Alibaba Qwen** | Official API | qwen3-coder-flash |
+
+> Tip: **通义千问 = Qwen = 阿里云百炼 = DashScope** — all the same service, so don't get lost on Alibaba Cloud's site.
+> Each provider's flagship model (glm-5.3, deepseek-v4-pro, qwen3-coder-plus, …) is also supported — pick it in Codex's model dropdown when you hit a hard task.
+
+### 🛡️ Security
+
+- Keys are written **only to your local** `~/.codex/config.toml`, with permissions tightened to owner-only
+- This tool **never** collects or uploads your keys or credentials
+- The repo contains **no built-in keys whatsoever** — every key is one you typed yourself
+- It only edits config on your machine and **never touches your ChatGPT account login**
+- Uninstall anytime: `bash uninstall.sh` restores your pre-install state
+
+### 🖥️ Platform support
+
+| OS | What you get |
+|---|---|
+| macOS (Apple Silicon / Intel) | ✅ Desktop switcher app + CLI |
+| Windows 10/11 | ✅ Double-click `切换模型.bat` (PowerShell) |
+| Linux | ✅ `cx` command |
+
+### ❓ Troubleshooting
+
+Start with [docs/FAQ.md](docs/FAQ.md) — it covers 401 errors, "switched but the model didn't change", models missing from the dropdown, connection timeouts, and more. Still stuck? Open an [Issue](https://github.com/Melinda-Mel/codex-switcher/issues).
+
+### 📄 License
+
+MIT License — see [LICENSE](LICENSE).

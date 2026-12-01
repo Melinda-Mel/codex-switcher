@@ -2,8 +2,8 @@
   "models": [
     {
       "slug": "deepseek-flash",
-      "display_name": "DeepSeek-V4.1-Flash-1017（推荐）",
-      "description": "最新默认档，1M 上下文，速度快、价格低（默认档）",
+      "display_name": "DeepSeek-V4.1-Flash-1017（推荐·快速档）",
+      "description": "最新默认档，1M 上下文，速度快、价格低（推荐档）",
       "default_reasoning_level": "high",
       "supported_reasoning_levels": [
         {
@@ -61,8 +61,8 @@
     },
     {
       "slug": "deepseek-v4-pro",
-      "display_name": "DeepSeek-V4-Pro-0813（旗舰）",
-      "description": "最强推理与复杂代码，1M 上下文（默认档）",
+      "display_name": "DeepSeek-V4-Pro-0813（推荐·旗舰档）",
+      "description": "最强推理与复杂代码，1M 上下文（推荐档）",
       "default_reasoning_level": "high",
       "supported_reasoning_levels": [
         {

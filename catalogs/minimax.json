@@ -2,8 +2,8 @@
   "models": [
     {
       "slug": "MiniMax-M3.1-Flash",
-      "display_name": "MiniMax M3.1 Flash（推荐）",
-      "description": "最新旗舰，思考深度可调，1M 上下文（默认档）",
+      "display_name": "MiniMax M3.1 Flash（推荐·快速档）",
+      "description": "最新旗舰，思考深度可调，1M 上下文（推荐档）",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {
@@ -69,8 +69,8 @@
     },
     {
       "slug": "MiniMax-M3",
-      "display_name": "MiniMax M3",
-      "description": "上一代旗舰，1M 上下文，稳定（默认档）",
+      "display_name": "MiniMax M3（推荐·旗舰档）",
+      "description": "上一代旗舰，1M 上下文，稳定（推荐档）",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {

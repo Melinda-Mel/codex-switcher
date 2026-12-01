@@ -15,7 +15,7 @@ on run
 		set tierLabel to "ChatGPT 默认"
 	else
 		-- 第二步：选快速档 / 旗舰档
-		set tierList to {"fast 快速档（推荐·省额度）", "pro 旗舰档（最强·费额度）"}
+		set tierList to {"fast 快速档（推荐·省额度）", "pro 旗舰档（推荐·最强）"}
 		set tierPicked to choose from list tierList with title "选型号档位" with prompt pick & "：第二步，选默认档（切换后下拉框里还有其他型号）" default items {"fast 快速档（推荐·省额度）"}
 		if tierPicked is false then return
 		set tierChoice to item 1 of tierPicked

@@ -117,7 +117,7 @@ if ($idx -ge 0) {
   $p = $providers[$idx]
   Write-Host "  $($p.name) 第二步：选默认档" -ForegroundColor Cyan
   Write-Host "    f) fast 快速档（推荐·省额度）—— $($p.fast)" -ForegroundColor Cyan
-  Write-Host "    p) pro  旗舰档（最强·费额度）—— $($p.pro)" -ForegroundColor Cyan
+  Write-Host "    p) pro  旗舰档（推荐·最强）—— $($p.pro)" -ForegroundColor Cyan
   $tier = Read-Host "  选择（回车=f）"
   $topProvider = $p.key
   $topModel = if ($tier -eq "p" -or $tier -eq "2") { $p.pro } else { $p.fast }

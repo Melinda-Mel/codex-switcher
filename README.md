@@ -82,14 +82,16 @@ cx check      # 体检所有 key
 
 ### 🧩 支持哪些模型
 
-每家给你**两个默认档**，切换时二选一；选完在 Codex 的模型下拉框里还能看到该家全部型号。
+每家只给你**两个推荐型号**，切换时二选一，不用纠结：
 
-| 平台 | fast 快速档（推荐·省额度） | pro 旗舰档（最强·费额度） | 下拉框里还有 |
-|---|---|---|---|
-| **glm** | glm-5.3-flash | glm-5.3 | glm-5.3-flashx、glm-5.2、glm-5.1 |
-| **DeepSeek** | DeepSeek-V4.1-Flash-1017（`deepseek-flash`） | DeepSeek-V4-Pro-0813（`deepseek-v4-pro`） | 官方目前在售仅这 2 个 |
-| **MiniMax** | MiniMax-M3.1-Flash | MiniMax-M3 | 官方目前在售仅这 2 个 |
-| **Qwen** | qwen3-coder-flash | qwen3-coder-plus | qwen3.8-flash、qwen4-max、qwen3-coder-next |
+| 平台 | 推荐 ① 快速档（省额度） | 推荐 ② 旗舰档（最强） |
+|---|---|---|
+| **glm** | glm-5.3-flash（推荐） | glm-5.3（推荐） |
+| **DeepSeek** | DeepSeek-V4.1-Flash-1017（推荐） | DeepSeek-V4-Pro-0813（推荐） |
+| **MiniMax** | MiniMax M3.1 Flash（推荐） | MiniMax M3（推荐） |
+| **Qwen** | qwen3-coder-flash（推荐） | qwen3-coder-plus（推荐） |
+
+不知道选哪个就闭眼选①，省钱够用；遇到难任务再换②。切换后在 Codex 的模型下拉框里还能看到该家其他型号（glm 还有 flashx / 5.2 / 5.1，Qwen 还有 3.8-flash / qwen4-max / coder-next），那些是备选，不算推荐。
 
 > 小贴士：**Qwen = 阿里云百炼 = DashScope**（也叫通义千问），都是同一家，别在阿里云官网迷路。
 > 型号以各家官方 2026 年 11 月在售列表为准：DeepSeek 的 `deepseek-v4-flash`、MiniMax 的 `M2.7` 已退役下线，已从目录移除。
@@ -193,14 +195,16 @@ cx check      # health-check every key
 
 ### 🧩 Supported models
 
-Each provider gives you **two default tiers** — pick one when switching; the full model list stays in Codex's dropdown.
+Each provider gives you just **two recommended models** — pick one when switching, no overthinking:
 
-| Provider | fast tier (recommended) | pro tier (flagship) | Also in dropdown |
-|---|---|---|---|
-| **glm** | glm-5.3-flash | glm-5.3 | glm-5.3-flashx, glm-5.2, glm-5.1 |
-| **DeepSeek** | DeepSeek-V4.1-Flash-1017 (`deepseek-flash`) | DeepSeek-V4-Pro-0813 (`deepseek-v4-pro`) | Only these 2 currently sold |
-| **MiniMax** | MiniMax-M3.1-Flash | MiniMax-M3 | Only these 2 currently sold |
-| **Qwen** | qwen3-coder-flash | qwen3-coder-plus | qwen3.8-flash, qwen4-max, qwen3-coder-next |
+| Provider | Recommended ① fast (cheap) | Recommended ② flagship (strongest) |
+|---|---|---|
+| **glm** | glm-5.3-flash (recommended) | glm-5.3 (recommended) |
+| **DeepSeek** | DeepSeek-V4.1-Flash-1017 (recommended) | DeepSeek-V4-Pro-0813 (recommended) |
+| **MiniMax** | MiniMax M3.1 Flash (recommended) | MiniMax M3 (recommended) |
+| **Qwen** | qwen3-coder-flash (recommended) | qwen3-coder-plus (recommended) |
+
+Not sure which to pick? Go with ① — cheap and good enough; switch to ② for hard tasks. More models (glm flashx/5.2/5.1, Qwen 3.8-flash/qwen4-max/coder-next) remain in Codex's dropdown as backups, not recommendations.
 
 > Tip: **Qwen = Alibaba Model Studio = DashScope** (also called 通义千问) — all the same service.
 > Model IDs follow each provider's official Nov 2026 lineup: DeepSeek `deepseek-v4-flash` and MiniMax `M2.7` are retired and have been removed.

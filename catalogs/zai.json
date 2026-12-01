@@ -2,8 +2,8 @@
   "models": [
     {
       "slug": "glm-5.3-flash",
-      "display_name": "glm 5.3 Flash（推荐·快）",
-      "description": "快速版，支持看图，性价比高（默认档）",
+      "display_name": "glm 5.3 Flash（推荐·快速档）",
+      "description": "快速版，支持看图，性价比高（推荐档）",
       "default_reasoning_level": "high",
       "supported_reasoning_levels": [
         {
@@ -61,8 +61,8 @@
     },
     {
       "slug": "glm-5.3",
-      "display_name": "glm 5.3（旗舰）",
-      "description": "最强旗舰，复杂工程和长程任务（默认档）",
+      "display_name": "glm 5.3（推荐·旗舰档）",
+      "description": "最强旗舰，复杂工程和长程任务（推荐档）",
       "default_reasoning_level": "high",
       "supported_reasoning_levels": [
         {

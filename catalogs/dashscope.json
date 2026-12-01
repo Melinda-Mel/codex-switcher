@@ -2,8 +2,8 @@
   "models": [
     {
       "slug": "qwen3-coder-flash",
-      "display_name": "Qwen3 Coder Flash（推荐·快）",
-      "description": "代码快速档，1M 上下文，性价比高（默认档）",
+      "display_name": "Qwen3 Coder Flash（推荐·快速档）",
+      "description": "代码快速档，1M 上下文，性价比高（推荐档）",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {
@@ -68,8 +68,8 @@
     },
     {
       "slug": "qwen3-coder-plus",
-      "display_name": "Qwen3 Coder Plus（旗舰）",
-      "description": "代码旗舰档，复杂工程能力强（默认档）",
+      "display_name": "Qwen3 Coder Plus（推荐·旗舰档）",
+      "description": "代码旗舰档，复杂工程能力强（推荐档）",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {

@@ -13,43 +13,55 @@ on run
 	if pick is "ChatGPT（默认）" then
 		set cmd to "chatgpt"
 		set tierLabel to "ChatGPT 默认"
-	else
-		if pick is "Claude" then
-			-- Claude 有三个推荐型号
-			set tierList to {"1) Sonnet 5.5（推荐·省额度）", "2) Opus 5.5（推荐·均衡）", "3) Fable 5.2（推荐·最强）"}
-			set tierPicked to choose from list tierList with title "选 Claude 型号" with prompt "第二步：选一个推荐型号" default items {"1) Sonnet 5.5（推荐·省额度）"}
-			if tierPicked is false then return
-			set tierChoice to item 1 of tierPicked
-			set cmd to "claude"
-			if tierChoice contains "3)" then
-				set cmd to cmd & " 3"
-				set tierLabel to "Fable 5.2（最强）"
-			else if tierChoice contains "2)" then
-				set cmd to cmd & " 2"
-				set tierLabel to "Opus 5.5（均衡）"
-			else
-				set cmd to cmd & " 1"
-				set tierLabel to "Sonnet 5.5（省额度）"
-			end if
+	else if pick is "Claude" then
+		-- Claude 三个型号，直接显示型号名
+		set fastName to "claude-sonnet-5-5"
+		set midName to "claude-opus-5-5"
+		set proName to "claude-fable-5-2"
+		set tierList to {fastName, midName, proName}
+		set tierPicked to choose from list tierList with title "选型号" with prompt pick & "：第二步，选型号" default items {fastName}
+		if tierPicked is false then return
+		set tierChoice to item 1 of tierPicked
+		if tierChoice is proName then
+			set cmd to "claude 3"
+			set tierLabel to proName
+		else if tierChoice is midName then
+			set cmd to "claude 2"
+			set tierLabel to midName
 		else
-			-- 其他家：快速档 / 旗舰档
-			set tierList to {"fast 快速档（推荐·省额度）", "pro 旗舰档（推荐·最强）"}
-			set tierPicked to choose from list tierList with title "选型号档位" with prompt pick & "：第二步，选推荐型号（切换后下拉框里还有其他备选）" default items {"fast 快速档（推荐·省额度）"}
-			if tierPicked is false then return
-			set tierChoice to item 1 of tierPicked
+			set cmd to "claude 1"
+			set tierLabel to fastName
+		end if
+	else
+		-- 每家显示自己的真实型号名
+		if pick is "glm" then
+			set fastName to "glm-5.3-flash"
+			set proName to "glm-5.3"
+			set cmdBase to "glm"
+		else if pick is "DeepSeek" then
+			set fastName to "DeepSeek V4.1 Flash"
+			set proName to "DeepSeek V4 Pro"
+			set cmdBase to "ds"
+		else if pick is "MiniMax" then
+			set fastName to "MiniMax M3.1 Flash"
+			set proName to "MiniMax M3"
+			set cmdBase to "mm"
+		else
+			set fastName to "qwen3-coder-flash"
+			set proName to "qwen3-coder-plus"
+			set cmdBase to "qwen"
+		end if
 
-			if pick is "glm" then set cmd to "glm"
-			if pick is "DeepSeek" then set cmd to "ds"
-			if pick is "MiniMax" then set cmd to "mm"
-			if pick is "Qwen" then set cmd to "qwen"
-
-			if tierChoice contains "pro" then
-				set cmd to cmd & " pro"
-				set tierLabel to "旗舰档"
-			else
-				set cmd to cmd & " fast"
-				set tierLabel to "快速档"
-			end if
+		set tierList to {fastName, proName}
+		set tierPicked to choose from list tierList with title "选型号" with prompt pick & "：第二步，选型号" default items {fastName}
+		if tierPicked is false then return
+		set tierChoice to item 1 of tierPicked
+		if tierChoice is proName then
+			set cmd to cmdBase & " pro"
+			set tierLabel to proName
+		else
+			set cmd to cmdBase & " fast"
+			set tierLabel to fastName
 		end if
 	end if
 

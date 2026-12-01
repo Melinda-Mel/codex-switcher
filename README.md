@@ -87,7 +87,7 @@ cx check      # 体检所有 key
 | 平台 | 推荐 ① 快速档（省额度） | 推荐 ② 旗舰档（最强） |
 |---|---|---|
 | **glm** | glm-5.3-flash（推荐） | glm-5.3（推荐） |
-| **DeepSeek** | DeepSeek-V4.1-Flash-1017（推荐） | DeepSeek-V4-Pro-0813（推荐） |
+| **DeepSeek** | DeepSeek V4.1 Flash（推荐） | DeepSeek V4 Pro（推荐） |
 | **MiniMax** | MiniMax M3.1 Flash（推荐） | MiniMax M3（推荐） |
 | **Qwen** | qwen3-coder-flash（推荐） | qwen3-coder-plus（推荐） |
 
@@ -200,7 +200,7 @@ Each provider gives you just **two recommended models** — pick one when switch
 | Provider | Recommended ① fast (cheap) | Recommended ② flagship (strongest) |
 |---|---|---|
 | **glm** | glm-5.3-flash (recommended) | glm-5.3 (recommended) |
-| **DeepSeek** | DeepSeek-V4.1-Flash-1017 (recommended) | DeepSeek-V4-Pro-0813 (recommended) |
+| **DeepSeek** | DeepSeek V4.1 Flash (recommended) | DeepSeek V4 Pro (recommended) |
 | **MiniMax** | MiniMax M3.1 Flash (recommended) | MiniMax M3 (recommended) |
 | **Qwen** | qwen3-coder-flash (recommended) | qwen3-coder-plus (recommended) |
 

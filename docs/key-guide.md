@@ -19,7 +19,7 @@
 - **官网**：https://platform.deepseek.com
 - **申请 key**：登录后左侧「API Keys」→「创建 API Key」→ 复制
 - **充值**：页面顶部「充值」入口，最低 1 元即可体验
-- **省钱提示**：`DeepSeek-V4.1-Flash-1017`（model id: `deepseek-flash`）是主力档，最便宜、写代码够用，且比 V4 Pro 更强；`DeepSeek-V4-Pro-0813`（model id: `deepseek-v4-pro`）是官方旗舰档，计费不变
+- **省钱提示**：`DeepSeek V4.1 Flash`（model id: `deepseek-flash`）是主力档，最便宜、写代码够用，且比 V4 Pro 更强；`DeepSeek V4 Pro`（model id: `deepseek-v4-pro`）是官方旗舰档，计费不变
 
 ---
 

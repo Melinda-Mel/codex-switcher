@@ -21,7 +21,7 @@ show_usage() {
 用法: cx [命令] [档位]
   cx chatgpt            切回 ChatGPT（你的账号，默认，完全不动）  别名: cx gpt
   cx glm  [fast|pro]    glm：fast=5.3 Flash   pro=5.3 旗舰
-  cx ds   [fast|pro]    DeepSeek（两个推荐型号：fast=DeepSeek-V4.1-Flash-1017 / pro=DeepSeek-V4-Pro-0813）
+  cx ds   [fast|pro]    DeepSeek（两个推荐型号：fast=DeepSeek V4.1 Flash / pro=DeepSeek V4 Pro）
   cx mm   [fast|pro]    MiniMax：fast=M3.1 Flash   pro=M3
   cx qwen [fast|pro]    Qwen：fast=Coder Flash   pro=Coder Plus
   cx now                查看当前通道

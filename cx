@@ -15,6 +15,8 @@ PROVIDER_GLM="zai";       MODEL_GLM_FAST="glm-5.3-flash";     MODEL_GLM_PRO="glm
 PROVIDER_DS="deepseek";   MODEL_DS_FAST="deepseek-flash";     MODEL_DS_PRO="deepseek-v4-pro"
 PROVIDER_MM="minimax";    MODEL_MM_FAST="MiniMax-M3.1-Flash"; MODEL_MM_PRO="MiniMax-M3"
 PROVIDER_QWEN="dashscope";MODEL_QWEN_FAST="qwen3-coder-flash";MODEL_QWEN_PRO="qwen3-coder-plus"
+# Claude 走第三方中转站 Kunavo：key 存 Mac 钥匙串，不写进配置文件
+PROVIDER_CLAUDE="kunavo"; MODEL_CLAUDE_FAST="claude-sonnet-5-5"; MODEL_CLAUDE_MID="claude-opus-5-5"; MODEL_CLAUDE_PRO="claude-fable-5-2"
 
 show_usage() {
   cat <<'EOF'
@@ -24,6 +26,8 @@ show_usage() {
   cx ds   [fast|pro]    DeepSeek（两个推荐型号：fast=DeepSeek V4.1 Flash / pro=DeepSeek V4 Pro）
   cx mm   [fast|pro]    MiniMax：fast=M3.1 Flash   pro=M3
   cx qwen [fast|pro]    Qwen：fast=Coder Flash   pro=Coder Plus
+  cx claude [1|2|3]    Claude（Kunavo 中转站）：1=Sonnet 5.5  2=Opus 5.5  3=Fable 5.2
+                       也接受 fast / mid / pro（同上顺序）
   cx now                查看当前通道
   cx check              体检所有已配置 key 是否有效、余额是否充足
 
@@ -48,6 +52,28 @@ pick_tier() {
   case "$tier" in
     2|pro|p) echo "$pro";;
     *)       echo "$fast";;
+  esac
+}
+
+# Claude 三档选择：sonnet / opus / fable
+pick_claude_tier() {
+  local arg="${1:-}"
+  case "$arg" in
+    1|sonnet|s|fast|f) echo "$MODEL_CLAUDE_FAST"; return;;
+    2|opus|o|mid|m)    echo "$MODEL_CLAUDE_MID";  return;;
+    3|fable|pro|p)     echo "$MODEL_CLAUDE_PRO";  return;;
+  esac
+  if [ ! -t 0 ]; then echo "$MODEL_CLAUDE_FAST"; return; fi
+  echo "  Claude 有三个推荐型号，选一个："
+  echo "    1) Sonnet 5.5  —— 省额度，速度与智能平衡"
+  echo "    2) Opus 5.5    —— 均衡，长周期编程"
+  echo "    3) Fable 5.2   —— 最强，前沿推理"
+  printf "  输入 1/2/3（回车默认 1）: "
+  read -r tier
+  case "$tier" in
+    2|opus|o|mid|m) echo "$MODEL_CLAUDE_MID";;
+    3|fable|pro|p)  echo "$MODEL_CLAUDE_PRO";;
+    *)             echo "$MODEL_CLAUDE_FAST";;
   esac
 }
 
@@ -89,6 +115,7 @@ cmd_now() {
     "$PROVIDER_DS")    label="DeepSeek";;
     "$PROVIDER_MM")    label="MiniMax";;
     "$PROVIDER_QWEN")  label="Qwen";;
+    "$PROVIDER_CLAUDE")label="Claude（Kunavo 中转站）";;
   esac
   echo "当前通道: ${label}${m:+ / 型号: $m}"
   echo "模型目录: ${c:-无（ChatGPT 官方默认列表）}"
@@ -99,10 +126,24 @@ cmd_check() {
   echo "-----------------------------------------"
   local any=0
   check_one() {
-    local prov="$1" name="$2" model="$3"
+    local prov="$1" name="$2" model="$3" from_keychain="${4:-}"
     local url token ep
     url=$(extract_field "$prov" "base_url")
-    token=$(extract_field "$prov" "experimental_bearer_token")
+    if [ "$from_keychain" = "keychain" ]; then
+      # 第三方中转站：key 存 Mac 钥匙串，先从 provider 的 auth 命令里找服务名
+      local svc
+      svc=$(awk -v p="[model_providers.${prov}.auth]" '
+        $0 == p {inblk=1; next} inblk && /^\[/ {exit}
+        inblk && /-s/ {
+          line=$0; gsub(/[",]/,"",line); n=split(line,a," ")
+          for(i=1;i<=n;i++) if(a[i]=="-s"){print a[i+1]; exit}
+        }
+      ' "$CONFIG" 2>/dev/null)
+      [ -n "$svc" ] || svc="Codex-Kunavo"
+      token=$(security find-generic-password -s "$svc" -w 2>/dev/null)
+    else
+      token=$(extract_field "$prov" "experimental_bearer_token")
+    fi
     [ -n "$token" ] || { echo "⚪ $name: 未配置，跳过"; return; }
     any=1
     ep="${url%/}/responses"
@@ -123,6 +164,7 @@ cmd_check() {
   check_one "$PROVIDER_DS"   "DeepSeek" "$MODEL_DS_FAST"
   check_one "$PROVIDER_MM"   "MiniMax"  "$MODEL_MM_FAST"
   check_one "$PROVIDER_QWEN" "Qwen"     "$MODEL_QWEN_FAST"
+  check_one "$PROVIDER_CLAUDE" "Claude（Kunavo）" "$MODEL_CLAUDE_FAST" "keychain"
   echo "-----------------------------------------"
   [ "$any" = "1" ] && echo "体检完成。绿色✅可放心用，红色❌请按提示处理。"
 }
@@ -154,6 +196,9 @@ case "$CMD" in
   qwen)
     M=$(pick_tier "Qwen" "$MODEL_QWEN_FAST" "$MODEL_QWEN_PRO" "$TIER")
     do_switch "$PROVIDER_QWEN" "$M" "$CATALOG_DIR/dashscope.json" "Qwen";;
+  claude)
+    M=$(pick_claude_tier "$TIER")
+    do_switch "$PROVIDER_CLAUDE" "$M" "$CATALOG_DIR/kunavo.json" "Claude（Kunavo 中转站）";;
   now)  cmd_now;;
   check) cmd_check;;
   ""|-h|--help|help) show_usage;;

@@ -99,7 +99,7 @@ if ($needInstall) {
 # ---- 切换菜单 ----
 Write-Host ""
 Write-Host "================= 切换模型通道 =================" -ForegroundColor Green
-Write-Host "  g) ChatGPT（默认）   1) glm   2) DeepSeek   3) MiniMax   4) Qwen" -ForegroundColor Cyan
+Write-Host "  g) ChatGPT（默认）   1) glm   2) DeepSeek   3) MiniMax   4) Qwen   5) Claude（中转站）" -ForegroundColor Cyan
 $ch = Read-Host "  第一步：选平台"
 $topProvider = ""; $topModel = ""; $topCatalog = ""
 $idx = -1
@@ -110,10 +110,22 @@ switch ($ch) {
   "2" { $idx = 1 }
   "3" { $idx = 2 }
   "4" { $idx = 3 }
+  "5" { $idx = 4 }
   default { Write-Host "无效选择"; pause; exit 1 }
 }
 
-if ($idx -ge 0) {
+if ($idx -eq 4) {
+  # Claude 走 Kunavo 中转站，三档
+  Write-Host "  Claude 第二步：选推荐型号" -ForegroundColor Cyan
+  Write-Host "    1) Sonnet 5.5（推荐·省额度）" -ForegroundColor Cyan
+  Write-Host "    2) Opus 5.5（推荐·均衡）" -ForegroundColor Cyan
+  Write-Host "    3) Fable 5.2（推荐·最强）" -ForegroundColor Cyan
+  Write-Host "  （首次使用请先在 kunavo 控制台配置 Codex provider，key 不写在本脚本）" -ForegroundColor DarkGray
+  $tier = Read-Host "  选择（回车=1）"
+  $topProvider = "kunavo"
+  $topModel = switch ($tier) { "2" { "claude-opus-5-5" } "3" { "claude-fable-5-2" } default { "claude-sonnet-5-5" } }
+  $topCatalog = Join-Path $catalogDir "kunavo.json"
+} elseif ($idx -ge 0) {
   $p = $providers[$idx]
   Write-Host "  $($p.name) 第二步：选默认档" -ForegroundColor Cyan
   Write-Host "    f) fast 快速档（推荐·省额度）—— $($p.fast)" -ForegroundColor Cyan

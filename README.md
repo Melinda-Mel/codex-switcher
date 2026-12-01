@@ -51,7 +51,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Melinda-Mel/codex-switch
 
 | 你想做的事 | 怎么做 |
 |---|---|
-| 用国产模型 | 双击「Codex模型切换」→ 选平台 → 选**快速档/旗舰档** → 点「立即重启 Codex」（或终端输 `cx ds fast` 等） |
+| 用国产模型 / Claude | 双击「Codex模型切换」→ 选平台 → 选**推荐型号** → 点「立即重启 Codex」（或终端输 `cx ds fast` 等） |
 | 切回 ChatGPT | 同样操作，选 ChatGPT（或终端输 `cx chatgpt`） |
 | 看当前用谁 | 终端输 `cx now`；体检所有 key 输 `cx check` |
 
@@ -73,6 +73,9 @@ cx mm fast    # MiniMax 快速档
 cx mm pro     # MiniMax 旗舰档
 cx qwen fast  # Qwen 快速档
 cx qwen pro   # Qwen 旗舰档
+cx claude 1   # Claude Sonnet 5.5（省额度）
+cx claude 2   # Claude Opus 5.5（均衡）
+cx claude 3   # Claude Fable 5.2（最强）
 cx chatgpt    # 切回 ChatGPT（默认，原 cx gpt 也可用）
 cx now        # 看当前通道
 cx check      # 体检所有 key
@@ -90,8 +93,9 @@ cx check      # 体检所有 key
 | **DeepSeek** | DeepSeek V4.1 Flash（推荐） | DeepSeek V4 Pro（推荐） |
 | **MiniMax** | MiniMax M3.1 Flash（推荐） | MiniMax M3（推荐） |
 | **Qwen** | qwen3-coder-flash（推荐） | qwen3-coder-plus（推荐） |
+| **Claude**（第三方中转站 Kunavo） | Sonnet 5.5（推荐） | Opus 5.5（推荐） / Fable 5.2（推荐） |
 
-不知道选哪个就闭眼选①，省钱够用；遇到难任务再换②。切换后在 Codex 的模型下拉框里还能看到该家其他型号（glm 还有 flashx / 5.2 / 5.1，Qwen 还有 3.8-flash / qwen4-max / coder-next），那些是备选，不算推荐。
+不知道选哪个就闭眼选①，省钱够用；遇到难任务再换②。切换后在 Codex 的模型下拉框里还能看到该家其他型号（glm 还有 flashx / 5.2 / 5.1，Qwen 还有 3.8-flash / qwen4-max / coder-next），那些是备选，不算推荐。Claude 走第三方中转站，三个型号都是推荐；key 存 Mac 钥匙串，不写进配置文件。
 
 > 小贴士：**Qwen = 阿里云百炼 = DashScope**（也叫通义千问），都是同一家，别在阿里云官网迷路。
 > 型号以各家官方 2026 年 11 月在售列表为准：DeepSeek 的 `deepseek-v4-flash`、MiniMax 的 `M2.7` 已退役下线，已从目录移除。
@@ -102,6 +106,7 @@ cx check      # 体检所有 key
 - **绝不**收集、上传你的任何 key 或登录凭证
 - 仓库里**没有任何内置 key**，你看到的每个 key 都是你自己输入的
 - 全程只动你机器上的配置，**不碰你的 ChatGPT 账号登录状态**
+- Claude 走第三方中转站（Kunavo），对话内容会经过对方服务器；敏感代码建议走官方通道。Claude 的 key 存 Mac 钥匙串，不写进配置文件
 - 一键卸载：`bash uninstall.sh`，还原到安装前的状态
 
 ### 🖥️ 平台支持
@@ -164,7 +169,7 @@ Then just follow the prompts. It will:
 
 | What you want | What to do |
 |---|---|
-| Use a Chinese model | Double-click "Codex模型切换" → pick a provider → pick **fast / pro tier** → click "restart Codex now" (or run `cx ds fast`) |
+| Use a Chinese model / Claude | Double-click "Codex模型切换" → pick a provider → pick a **recommended model** → click "restart Codex now" (or run `cx ds fast`) |
 | Switch back to ChatGPT | Same thing, pick ChatGPT (or run `cx chatgpt`) |
 | See which one is active | `cx now` in Terminal; health-check every key with `cx check` |
 
@@ -186,6 +191,9 @@ cx mm fast    # MiniMax fast tier
 cx mm pro     # MiniMax flagship tier
 cx qwen fast  # Qwen fast tier
 cx qwen pro   # Qwen flagship tier
+cx claude 1   # Claude Sonnet 5.5 (cheap)
+cx claude 2   # Claude Opus 5.5 (balanced)
+cx claude 3   # Claude Fable 5.2 (strongest)
 cx chatgpt    # back to ChatGPT (default; cx gpt also works)
 cx now        # show the active channel
 cx check      # health-check every key
@@ -203,8 +211,9 @@ Each provider gives you just **two recommended models** — pick one when switch
 | **DeepSeek** | DeepSeek V4.1 Flash (recommended) | DeepSeek V4 Pro (recommended) |
 | **MiniMax** | MiniMax M3.1 Flash (recommended) | MiniMax M3 (recommended) |
 | **Qwen** | qwen3-coder-flash (recommended) | qwen3-coder-plus (recommended) |
+| **Claude** (via Kunavo gateway) | Sonnet 5.5 (recommended) | Opus 5.5 (recommended) / Fable 5.2 (recommended) |
 
-Not sure which to pick? Go with ① — cheap and good enough; switch to ② for hard tasks. More models (glm flashx/5.2/5.1, Qwen 3.8-flash/qwen4-max/coder-next) remain in Codex's dropdown as backups, not recommendations.
+Not sure which to pick? Go with ① — cheap and good enough; switch to ② for hard tasks. More models (glm flashx/5.2/5.1, Qwen 3.8-flash/qwen4-max/coder-next) remain in Codex's dropdown as backups, not recommendations. Claude uses a third-party gateway with three recommended models; its key lives in the macOS Keychain, never in a config file.
 
 > Tip: **Qwen = Alibaba Model Studio = DashScope** (also called 通义千问) — all the same service.
 > Model IDs follow each provider's official Nov 2026 lineup: DeepSeek `deepseek-v4-flash` and MiniMax `M2.7` are retired and have been removed.
@@ -212,6 +221,7 @@ Not sure which to pick? Go with ① — cheap and good enough; switch to ② for
 ### 🛡️ Security
 
 - Keys are written **only to your local** `~/.codex/config.toml`, with permissions tightened to owner-only
+- Claude goes through a third-party gateway (Kunavo), so prompts pass through their servers — keep sensitive code on official channels. Claude's key is stored in the macOS Keychain, not in config files
 - This tool **never** collects or uploads your keys or credentials
 - The repo contains **no built-in keys whatsoever** — every key is one you typed yourself
 - It only edits config on your machine and **never touches your ChatGPT account login**

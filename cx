@@ -197,6 +197,14 @@ case "$CMD" in
     M=$(pick_tier "Qwen" "$MODEL_QWEN_FAST" "$MODEL_QWEN_PRO" "$TIER")
     do_switch "$PROVIDER_QWEN" "$M" "$CATALOG_DIR/dashscope.json" "Qwen";;
   claude)
+    # 护栏：Claude 走第三方中转站，需要先自行配置 provider，否则会切到不存在的通道
+    if ! grep -q "^\[model_providers\.${PROVIDER_CLAUDE}\]" "$CONFIG" 2>/dev/null; then
+      echo "⚠️ 还没配置 Claude 中转站，暂时切不过去。"
+      echo "   Claude 走第三方中转站（如 Kunavo），需要你自己申请 key 并配置好通道。"
+      echo "   配置好之后，再运行 cx claude 1|2|3 即可切换。"
+      echo "   （其他平台 glm / DeepSeek / MiniMax / Qwen 不受影响，照常可用）"
+      exit 1
+    fi
     M=$(pick_claude_tier "$TIER")
     do_switch "$PROVIDER_CLAUDE" "$M" "$CATALOG_DIR/kunavo.json" "Claude（Kunavo 中转站）";;
   now)  cmd_now;;

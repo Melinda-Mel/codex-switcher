@@ -1,11 +1,15 @@
 # Codex-Switcher
 
-**让 Codex 用上国产模型：双击一下，ChatGPT 和 glm / DeepSeek / MiniMax / Qwen 随便切。**
-**One-click model switcher for Codex — switch between ChatGPT and Chinese LLMs (glm / DeepSeek / MiniMax / Qwen).**
+**让 Codex 用上更多模型：双击一下，ChatGPT 和 glm / DeepSeek / MiniMax / Qwen / Claude 随便切。**
+**One-click model switcher for Codex — switch between ChatGPT, Chinese LLMs (glm / DeepSeek / MiniMax / Qwen) and Claude.**
 
 [简体中文](#中文) · [English](#english)
 
-<img src="docs/images/switch-dialog.png" width="430" alt="双击桌面图标后看到的切换窗口：列出 ChatGPT、glm、DeepSeek、MiniMax、Qwen，选一个点「好」 / The switcher dialog: pick ChatGPT, glm, DeepSeek, MiniMax or Qwen">
+<img src="docs/images/cover.jpg" width="420" alt="Codex-Switcher 封面图：glm / Claude / DeepSeek / MiniMax / Qwen / ChatGPT 六家模型一键切换 / Cover art: switch between six models in one click">
+
+<p align="center"><sub>封面图由 Codex 生成，送给社区自由使用</sub></p>
+
+<img src="docs/images/switch-dialog.png" width="430" alt="双击桌面图标后的切换窗口：第一步选平台（ChatGPT、glm、DeepSeek、MiniMax、Qwen、Claude），第二步选型号 / Two-step switcher: pick a platform, then a model">
 
 ---
 
@@ -15,7 +19,7 @@ ChatGPT 额度用完、任务没跑完？把 Codex 接到国产模型上接着�
 
 ### ⬇️ 直接下载（不想碰命令行的，看这里）
 
-**macOS 用户 → [点我下载安装包](https://github.com/Melinda-Mel/codex-switcher/raw/main/dist/codex-switcher-macos.zip)**（16 KB，就一个压缩包）
+**macOS 用户 → [点我下载安装包](https://github.com/Melinda-Mel/codex-switcher/raw/main/dist/codex-switcher-macos.zip)**（一个压缩包，解压即用）
 
 下载后三步：
 
@@ -59,7 +63,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Melinda-Mel/codex-switch
 
 命令行速查（桌面双击版够用，这些是给习惯敲命令的人）：
 
-<img src="docs/images/cli-usage.png" width="620" alt="命令行用法：cx chatgpt / cx glm fast|pro / cx ds fast|pro / cx mm fast|pro / cx qwen fast|pro / cx now / cx check">
+<img src="docs/images/cli-usage.png" width="620" alt="命令行用法：cx chatgpt / cx glm fast|pro / cx ds fast|pro / cx mm fast|pro / cx qwen fast|pro / cx claude 1|2|3 / cx now / cx check">
 
 <details>
 <summary>点开复制命令</summary>
@@ -133,7 +137,7 @@ Out of ChatGPT quota with a task half-finished? Point Codex at a Chinese model a
 
 ### ⬇️ Download (no command line needed)
 
-**macOS → [Download the installer](https://github.com/Melinda-Mel/codex-switcher/raw/main/dist/codex-switcher-macos.zip)** (16 KB zip)
+**macOS → [Download the installer](https://github.com/Melinda-Mel/codex-switcher/raw/main/dist/codex-switcher-macos.zip)** (one zip, unzip and go)
 
 Three steps after downloading:
 
@@ -177,7 +181,7 @@ Then just follow the prompts. It will:
 
 CLI cheat sheet:
 
-<img src="docs/images/cli-usage.png" width="620" alt="CLI usage: cx chatgpt / cx glm fast|pro / cx ds fast|pro / cx mm fast|pro / cx qwen fast|pro / cx now / cx check">
+<img src="docs/images/cli-usage.png" width="620" alt="CLI usage: cx chatgpt / cx glm fast|pro / cx ds fast|pro / cx mm fast|pro / cx qwen fast|pro / cx claude 1|2|3 / cx now / cx check">
 
 <details>
 <summary>Click to copy the commands</summary>

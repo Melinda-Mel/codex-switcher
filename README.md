@@ -121,6 +121,14 @@ cx check      # 体检所有 key
 | Windows 10/11 | ✅ 双击 `切换模型.bat`（PowerShell 版） |
 | Linux | ✅ `cx` 命令 |
 
+**Windows 用户卸载（手动，三步）**：本工具没有 Windows 版一键卸载脚本，手动删即可，不影响你的其他配置：
+
+1. 删掉模型目录：`%USERPROFILE%\.codex\catalogs\`
+2. 用记事本打开 `%USERPROFILE%\.codex\config.toml`，删掉 `[model_providers.zai]`、`[model_providers.deepseek]`、`[model_providers.minimax]`、`[model_providers.dashscope]` 这几段，以及文件顶部单独的 `model =`、`model_provider =`、`model_catalog_json =` 三行
+3. 删掉你下载的整个 `windows` 文件夹（或其中的 `切换模型.bat` / `切换模型.ps1`），重启 Codex 即恢复默认
+
+> Claude 走第三方中转站、需你自备 API 并自行配置通道，详见 [docs/key-guide.md](docs/key-guide.md) 第 5 节；卸载时若你配过 Claude，把 `[model_providers.kunavo]` 那段也一并删掉。
+
 ### ❓ 遇到问题
 
 先看 [docs/FAQ.md](docs/FAQ.md)（401 报错、切换后模型没变、下拉框不显示、连接超时等常见问题都有答案）。还没解决就提 [Issue](https://github.com/Melinda-Mel/codex-switcher/issues)。
@@ -238,6 +246,14 @@ Not sure which to pick? Go with ① — cheap and good enough; switch to ② for
 | macOS (Apple Silicon / Intel) | ✅ Desktop switcher app + CLI |
 | Windows 10/11 | ✅ Double-click `切换模型.bat` (PowerShell) |
 | Linux | ✅ `cx` command |
+
+**Uninstalling on Windows (manual, 3 steps)**: there's no one-click uninstaller for Windows — just remove these by hand, nothing else is touched:
+
+1. Delete the model catalogs folder: `%USERPROFILE%\.codex\catalogs\`
+2. Open `%USERPROFILE%\.codex\config.toml` in Notepad, delete the `[model_providers.zai]`, `[model_providers.deepseek]`, `[model_providers.minimax]`, `[model_providers.dashscope]` sections, plus the top-level `model =`, `model_provider =`, `model_catalog_json =` lines
+3. Delete the whole `windows` folder you downloaded (or just `切换模型.bat` / `切换模型.ps1`), then restart Codex to go back to default
+
+> Claude uses a third-party gateway and requires your own API and provider setup — see [docs/key-guide.md](docs/key-guide.md) section 5. If you set up Claude, delete the `[model_providers.kunavo]` section too when uninstalling.
 
 ### ❓ Troubleshooting
 

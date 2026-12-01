@@ -115,12 +115,24 @@ switch ($ch) {
 }
 
 if ($idx -eq 4) {
-  # Claude 走 Kunavo 中转站，三档
+  # Claude 不是国产模型：只做告知，由用户自备 API，不拦截切换
+  Write-Host ""
+  Write-Host "  【Claude 说明】Claude 需要你自备 API，有两条路：" -ForegroundColor Yellow
+  Write-Host "    ① 第三方中转站买 Claude API（如 Kunavo）——推荐，协议已兼容，本工具开箱即用" -ForegroundColor Cyan
+  Write-Host "    ② Anthropic 官方 API（console.anthropic.com，key 以 sk-ant- 开头）" -ForegroundColor Cyan
+  Write-Host "       注意：官方是自有协议，需配一个兼容地址把它转成 Codex 认的 Responses 协议" -ForegroundColor DarkGray
+  Write-Host "  【怎么配置】编辑 %USERPROFILE%\.codex\config.toml，加入下面这段：" -ForegroundColor Cyan
+  Write-Host '    [model_providers.kunavo]' -ForegroundColor DarkGray
+  Write-Host '    name = "Kunavo"' -ForegroundColor DarkGray
+  Write-Host '    base_url = "https://api.kunavo.com/v1"' -ForegroundColor DarkGray
+  Write-Host '    wire_api = "responses"' -ForegroundColor DarkGray
+  Write-Host '    experimental_bearer_token = "你的key"' -ForegroundColor DarkGray
+  Write-Host "  （用官方 key 时把 base_url 换成你的兼容地址、token 换成 sk-ant- 开头的 key；key 别发网上）" -ForegroundColor DarkGray
+  Write-Host ""
   Write-Host "  Claude 第二步：选推荐型号" -ForegroundColor Cyan
   Write-Host "    1) Sonnet 5.5（推荐·省额度）" -ForegroundColor Cyan
   Write-Host "    2) Opus 5.5（推荐·均衡）" -ForegroundColor Cyan
   Write-Host "    3) Fable 5.2（推荐·最强）" -ForegroundColor Cyan
-  Write-Host "  （首次使用请先在 kunavo 控制台配置 Codex provider，key 不写在本脚本）" -ForegroundColor DarkGray
   $tier = Read-Host "  选择（回车=1）"
   $topProvider = "kunavo"
   $topModel = switch ($tier) { "2" { "claude-opus-5-5" } "3" { "claude-fable-5-2" } default { "claude-sonnet-5-5" } }

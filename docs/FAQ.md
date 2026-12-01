@@ -81,6 +81,16 @@ bash uninstall.sh
 
 它会优先用安装时的自动备份还原配置，再删掉切换命令、模型目录和桌面切换器。重启 Codex 后就完全回到最初状态。
 
+**Windows 用户**：没有一键卸载脚本，手动删三步即可——①删 `%USERPROFILE%\.codex\catalogs\` 文件夹；②用记事本打开 `%USERPROFILE%\.codex\config.toml`，删掉 `[model_providers.zai]` / `[model_providers.deepseek]` / `[model_providers.minimax]` / `[model_providers.dashscope]` 几段（配过 Claude 就连 `[model_providers.kunavo]` 一起删），以及顶部单独的 `model =` / `model_provider =` / `model_catalog_json =` 三行；③删掉下载的 `windows` 文件夹，重启 Codex 即恢复默认。
+
+---
+
+## 6b. 想用 Claude 但提示"还没配置 Claude 通道"？
+
+**原因**：Claude 不是国产模型，需要你自备 API 并配置好通道，工具才能切过去。
+
+**解决**：有两条路——①第三方中转站买 Claude API（推荐，协议已兼容）；②Anthropic 官方 API（注意官方是自有协议，需配兼容地址转成 Responses 协议）。申请、充值和 `config.toml` 配置方法见 [key-guide.md 第 5 节](key-guide.md#5-claude需自备-api可选)。配好后再 `cx claude 1|2|3` 即可。
+
 ---
 
 ## 7. 切换后历史会话"不见了"？

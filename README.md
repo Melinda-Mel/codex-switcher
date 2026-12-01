@@ -87,7 +87,7 @@ cx check      # 体检所有 key
 | 平台 | fast 快速档（推荐·省额度） | pro 旗舰档（最强·费额度） | 下拉框里还有 |
 |---|---|---|---|
 | **glm** | glm-5.3-flash | glm-5.3 | glm-5.3-flashx、glm-5.2、glm-5.1 |
-| **DeepSeek** | deepseek-flash（V4.1） | deepseek-v4-pro | 官方目前在售仅这 2 个 |
+| **DeepSeek** | DeepSeek-V4.1-Flash-1017（`deepseek-flash`） | DeepSeek-V4-Pro-0813（`deepseek-v4-pro`） | 官方目前在售仅这 2 个 |
 | **MiniMax** | MiniMax-M3.1-Flash | MiniMax-M3 | 官方目前在售仅这 2 个 |
 | **Qwen** | qwen3-coder-flash | qwen3-coder-plus | qwen3.8-flash、qwen4-max、qwen3-coder-next |
 
@@ -198,7 +198,7 @@ Each provider gives you **two default tiers** — pick one when switching; the f
 | Provider | fast tier (recommended) | pro tier (flagship) | Also in dropdown |
 |---|---|---|---|
 | **glm** | glm-5.3-flash | glm-5.3 | glm-5.3-flashx, glm-5.2, glm-5.1 |
-| **DeepSeek** | deepseek-flash (V4.1) | deepseek-v4-pro | Only these 2 currently sold |
+| **DeepSeek** | DeepSeek-V4.1-Flash-1017 (`deepseek-flash`) | DeepSeek-V4-Pro-0813 (`deepseek-v4-pro`) | Only these 2 currently sold |
 | **MiniMax** | MiniMax-M3.1-Flash | MiniMax-M3 | Only these 2 currently sold |
 | **Qwen** | qwen3-coder-flash | qwen3-coder-plus | qwen3.8-flash, qwen4-max, qwen3-coder-next |
 

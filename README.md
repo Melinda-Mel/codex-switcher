@@ -1,17 +1,17 @@
 # Codex-Switcher
 
-**让 Codex 用上国产模型：双击一下，GPT 和 智谱 / DeepSeek / MiniMax / 通义千问 随便切。**
-**One-click model switcher for Codex — switch between GPT and Chinese LLMs (Zhipu / DeepSeek / MiniMax / Qwen).**
+**让 Codex 用上国产模型：双击一下，ChatGPT 和 glm / DeepSeek / MiniMax / Qwen 随便切。**
+**One-click model switcher for Codex — switch between ChatGPT and Chinese LLMs (glm / DeepSeek / MiniMax / Qwen).**
 
 [简体中文](#中文) · [English](#english)
 
-<img src="docs/images/switch-dialog.png" width="430" alt="双击桌面图标后看到的切换窗口：列出 GPT、智谱 GLM、DeepSeek、MiniMax、通义千问，选一个点「好」 / The switcher dialog: pick GPT, Zhipu GLM, DeepSeek, MiniMax or Qwen">
+<img src="docs/images/switch-dialog.png" width="430" alt="双击桌面图标后看到的切换窗口：列出 ChatGPT、glm、DeepSeek、MiniMax、Qwen，选一个点「好」 / The switcher dialog: pick ChatGPT, glm, DeepSeek, MiniMax or Qwen">
 
 ---
 
 ## 中文
 
-GPT 额度用完、任务没跑完？把 Codex 接到国产模型上接着干。这个工具帮你**一键搞定**，全程不碰你原来的 GPT 通道、不动你的账号、key 只存你自己电脑里。
+ChatGPT 额度用完、任务没跑完？把 Codex 接到国产模型上接着干。这个工具帮你**一键搞定**，全程不碰你原来的 ChatGPT 通道、不动你的账号、key 只存你自己电脑里。
 
 ### ⬇️ 直接下载（不想碰命令行的，看这里）
 
@@ -51,42 +51,48 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Melinda-Mel/codex-switch
 
 | 你想做的事 | 怎么做 |
 |---|---|
-| 用国产模型 | 双击「Codex模型切换」→ 选一家 → 点「立即重启 Codex」（或终端输 `cx ds` 等） |
-| 切回 GPT | 同样操作，选 GPT（或终端输 `cx gpt`） |
+| 用国产模型 | 双击「Codex模型切换」→ 选平台 → 选**快速档/旗舰档** → 点「立即重启 Codex」（或终端输 `cx ds fast` 等） |
+| 切回 ChatGPT | 同样操作，选 ChatGPT（或终端输 `cx chatgpt`） |
 | 看当前用谁 | 终端输 `cx now`；体检所有 key 输 `cx check` |
 
 切换后**完全退出再重开 Codex**（macOS 按 `Cmd+Q`，不是关窗口）即可生效。
 
 命令行速查（桌面双击版够用，这些是给习惯敲命令的人）：
 
-<img src="docs/images/cli-usage.png" width="620" alt="命令行用法：cx gpt / cx glm / cx ds / cx mm / cx qwen / cx now / cx check">
+<img src="docs/images/cli-usage.png" width="620" alt="命令行用法：cx chatgpt / cx glm fast|pro / cx ds fast|pro / cx mm fast|pro / cx qwen fast|pro / cx now / cx check">
 
 <details>
 <summary>点开复制命令</summary>
 
 ```bash
-cx glm    # 智谱 GLM
-cx ds     # DeepSeek
-cx mm     # MiniMax
-cx qwen   # 通义千问
-cx gpt    # 切回 GPT（默认）
-cx now    # 看当前通道
-cx check  # 体检所有 key
+cx glm fast   # glm 快速档（省额度）
+cx glm pro    # glm 旗舰档（最强）
+cx ds fast    # DeepSeek 快速档
+cx ds pro     # DeepSeek 旗舰档
+cx mm fast    # MiniMax 快速档
+cx mm pro     # MiniMax 旗舰档
+cx qwen fast  # Qwen 快速档
+cx qwen pro   # Qwen 旗舰档
+cx chatgpt    # 切回 ChatGPT（默认，原 cx gpt 也可用）
+cx now        # 看当前通道
+cx check      # 体检所有 key
 ```
 
 </details>
 
 ### 🧩 支持哪些模型
 
-| 平台 | 接入方式 | 默认型号（推荐档） |
-|---|---|---|
-| **智谱 GLM** | 官方原生 | glm-5.3-flash |
-| **DeepSeek** | 官方原生 | deepseek-flash（V4.1 Flash） |
-| **MiniMax** | 官方原生 | MiniMax-M3（1M 超长上下文） |
-| **通义千问** | 官方原生 | qwen3-coder-flash |
+每家给你**两个默认档**，切换时二选一；选完在 Codex 的模型下拉框里还能看到该家全部型号。
 
-> 小贴士：**通义千问 = Qwen = 阿里云百炼 = DashScope**，都是同一家，别在阿里云官网迷路。
-> 每家的旗舰版（如 glm-5.3、deepseek-v4-pro、qwen3-coder-plus）也都支持，遇到硬骨头任务可在 Codex 界面的模型下拉框里自己点选升级。
+| 平台 | fast 快速档（推荐·省额度） | pro 旗舰档（最强·费额度） | 下拉框里还有 |
+|---|---|---|---|
+| **glm** | glm-5.3-flash | glm-5.3 | glm-5.3-flashx、glm-5.2、glm-5.1 |
+| **DeepSeek** | deepseek-flash（V4.1） | deepseek-v4-pro | 官方目前在售仅这 2 个 |
+| **MiniMax** | MiniMax-M3.1-Flash | MiniMax-M3 | 官方目前在售仅这 2 个 |
+| **Qwen** | qwen3-coder-flash | qwen3-coder-plus | qwen3.8-flash、qwen4-max、qwen3-coder-next |
+
+> 小贴士：**Qwen = 阿里云百炼 = DashScope**（也叫通义千问），都是同一家，别在阿里云官网迷路。
+> 型号以各家官方 2026 年 11 月在售列表为准：DeepSeek 的 `deepseek-v4-flash`、MiniMax 的 `M2.7` 已退役下线，已从目录移除。
 
 ### 🛡️ 安全说明
 
@@ -116,7 +122,7 @@ MIT License，见 [LICENSE](LICENSE)。
 
 ## English
 
-Out of GPT quota with a task half-finished? Point Codex at a Chinese model and keep going. This tool does it in **one click** — it never touches your existing GPT channel, never touches your account, and your API keys stay on your own machine.
+Out of ChatGPT quota with a task half-finished? Point Codex at a Chinese model and keep going. This tool does it in **one click** — it never touches your existing ChatGPT channel, never touches your account, and your API keys stay on your own machine.
 
 ### ⬇️ Download (no command line needed)
 
@@ -156,42 +162,48 @@ Then just follow the prompts. It will:
 
 | What you want | What to do |
 |---|---|
-| Use a Chinese model | Double-click "Codex模型切换" → pick a provider → click "restart Codex now" (or run `cx ds` in Terminal) |
-| Switch back to GPT | Same thing, pick GPT (or run `cx gpt`) |
+| Use a Chinese model | Double-click "Codex模型切换" → pick a provider → pick **fast / pro tier** → click "restart Codex now" (or run `cx ds fast`) |
+| Switch back to ChatGPT | Same thing, pick ChatGPT (or run `cx chatgpt`) |
 | See which one is active | `cx now` in Terminal; health-check every key with `cx check` |
 
 **After switching, fully quit and relaunch Codex** (`Cmd+Q` on macOS — closing the window is not enough). The config is only read at startup.
 
 CLI cheat sheet:
 
-<img src="docs/images/cli-usage.png" width="620" alt="CLI usage: cx gpt / cx glm / cx ds / cx mm / cx qwen / cx now / cx check">
+<img src="docs/images/cli-usage.png" width="620" alt="CLI usage: cx chatgpt / cx glm fast|pro / cx ds fast|pro / cx mm fast|pro / cx qwen fast|pro / cx now / cx check">
 
 <details>
 <summary>Click to copy the commands</summary>
 
 ```bash
-cx glm    # Zhipu GLM
-cx ds     # DeepSeek
-cx mm     # MiniMax
-cx qwen   # Alibaba Qwen
-cx gpt    # back to GPT (default)
-cx now    # show the active channel
-cx check  # health-check every key
+cx glm fast   # glm fast tier
+cx glm pro    # glm flagship tier
+cx ds fast    # DeepSeek fast tier
+cx ds pro     # DeepSeek flagship tier
+cx mm fast    # MiniMax fast tier
+cx mm pro     # MiniMax flagship tier
+cx qwen fast  # Qwen fast tier
+cx qwen pro   # Qwen flagship tier
+cx chatgpt    # back to ChatGPT (default; cx gpt also works)
+cx now        # show the active channel
+cx check      # health-check every key
 ```
 
 </details>
 
 ### 🧩 Supported models
 
-| Provider | How it connects | Default model (recommended) |
-|---|---|---|
-| **Zhipu GLM** | Official API | glm-5.3-flash |
-| **DeepSeek** | Official API | deepseek-flash (V4.1 Flash) |
-| **MiniMax** | Official API | MiniMax-M3 (1M context) |
-| **Alibaba Qwen** | Official API | qwen3-coder-flash |
+Each provider gives you **two default tiers** — pick one when switching; the full model list stays in Codex's dropdown.
 
-> Tip: **通义千问 = Qwen = 阿里云百炼 = DashScope** — all the same service, so don't get lost on Alibaba Cloud's site.
-> Each provider's flagship model (glm-5.3, deepseek-v4-pro, qwen3-coder-plus, …) is also supported — pick it in Codex's model dropdown when you hit a hard task.
+| Provider | fast tier (recommended) | pro tier (flagship) | Also in dropdown |
+|---|---|---|---|
+| **glm** | glm-5.3-flash | glm-5.3 | glm-5.3-flashx, glm-5.2, glm-5.1 |
+| **DeepSeek** | deepseek-flash (V4.1) | deepseek-v4-pro | Only these 2 currently sold |
+| **MiniMax** | MiniMax-M3.1-Flash | MiniMax-M3 | Only these 2 currently sold |
+| **Qwen** | qwen3-coder-flash | qwen3-coder-plus | qwen3.8-flash, qwen4-max, qwen3-coder-next |
+
+> Tip: **Qwen = Alibaba Model Studio = DashScope** (also called 通义千问) — all the same service.
+> Model IDs follow each provider's official Nov 2026 lineup: DeepSeek `deepseek-v4-flash` and MiniMax `M2.7` are retired and have been removed.
 
 ### 🛡️ Security
 

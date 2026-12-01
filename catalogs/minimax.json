@@ -1,9 +1,9 @@
 {
   "models": [
     {
-      "slug": "MiniMax-M3",
-      "display_name": "MiniMax M3（推荐）",
-      "description": "最新旗舰，1M 超长上下文",
+      "slug": "MiniMax-M3.1-Flash",
+      "display_name": "MiniMax M3.1 Flash（推荐）",
+      "description": "最新旗舰，思考深度可调，1M 上下文（默认档）",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {
@@ -52,12 +52,13 @@
       "effective_context_window_percent": 95,
       "experimental_supported_tools": [],
       "input_modalities": [
-        "text"
+        "text",
+        "image"
       ],
       "supports_search_tool": false,
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
-      "base_instructions": "You are Codex, a coding agent powered by MiniMax-M3. Collaborate with the user on their coding tasks.",
+      "base_instructions": "You are Codex, a coding agent powered by MiniMax-M3.1-Flash. Collaborate with the user on their coding tasks.",
       "tool_mode": "code_mode_only",
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
@@ -67,9 +68,9 @@
       "auto_review_model_override": null
     },
     {
-      "slug": "MiniMax-M2.7",
-      "display_name": "MiniMax M2.7",
-      "description": "上一代模型，一般用不到",
+      "slug": "MiniMax-M3",
+      "display_name": "MiniMax M3",
+      "description": "上一代旗舰，1M 上下文，稳定（默认档）",
       "default_reasoning_level": "medium",
       "supported_reasoning_levels": [
         {
@@ -118,18 +119,19 @@
       "effective_context_window_percent": 95,
       "experimental_supported_tools": [],
       "input_modalities": [
-        "text"
+        "text",
+        "image"
       ],
       "supports_search_tool": false,
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
-      "base_instructions": "You are Codex, a coding agent powered by MiniMax-M2.7. Collaborate with the user on their coding tasks.",
+      "base_instructions": "You are Codex, a coding agent powered by MiniMax-M3. Collaborate with the user on their coding tasks.",
       "tool_mode": "code_mode_only",
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
-      "context_window": 262144,
-      "max_context_window": 262144,
-      "auto_compact_token_limit": 235929,
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "auto_compact_token_limit": 943718,
       "auto_review_model_override": null
     }
   ]

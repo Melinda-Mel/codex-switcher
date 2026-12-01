@@ -9,10 +9,10 @@ $catalogDir = Join-Path $env:USERPROFILE ".codex\catalogs"
 $cache = Join-Path $env:USERPROFILE ".codex\models_cache.json"
 
 $providers = @(
-  @{ key="zai";      name="智谱 GLM"; base="https://open.bigmodel.cn/api/v1"; model="glm-5.3-flash"; cat="zai.json" },
-  @{ key="deepseek"; name="DeepSeek"; base="https://api.deepseek.com/";       model="deepseek-flash"; cat="deepseek.json" },
-  @{ key="minimax";  name="MiniMax";  base="https://api.minimaxi.com/v1";     model="MiniMax-M3";       cat="minimax.json" },
-  @{ key="dashscope";name="通义千问"; base="https://dashscope.aliyuncs.com/compatible-mode/v1"; model="qwen3-coder-flash"; cat="dashscope.json" }
+  @{ key="zai";      name="glm";      base="https://open.bigmodel.cn/api/v1"; model="glm-5.3-flash"; cat="zai.json";      fast="glm-5.3-flash";     pro="glm-5.3" },
+  @{ key="deepseek"; name="DeepSeek"; base="https://api.deepseek.com/";       model="deepseek-flash"; cat="deepseek.json"; fast="deepseek-flash";     pro="deepseek-v4-pro" },
+  @{ key="minimax";  name="MiniMax";  base="https://api.minimaxi.com/v1";     model="MiniMax-M3.1-Flash"; cat="minimax.json"; fast="MiniMax-M3.1-Flash"; pro="MiniMax-M3" },
+  @{ key="dashscope";name="Qwen";     base="https://dashscope.aliyuncs.com/compatible-mode/v1"; model="qwen3-coder-flash"; cat="dashscope.json"; fast="qwen3-coder-flash"; pro="qwen3-coder-plus" }
 )
 
 function Write-Center { param($t) Write-Host ("  " + $t) -ForegroundColor Cyan }
@@ -32,7 +32,7 @@ if ($needInstall) {
   Write-Host ""
   Write-Host "================= Codex-Switcher 安装 =================" -ForegroundColor Green
   Write-Host "  要接入哪些国产模型？" -ForegroundColor Cyan
-  Write-Host "  1) 智谱   2) DeepSeek   3) MiniMax   4) 通义千问   0) 全部" -ForegroundColor Cyan
+  Write-Host "  1) glm   2) DeepSeek   3) MiniMax   4) Qwen   0) 全部" -ForegroundColor Cyan
   $c = Read-Host "  输入数字（多个用逗号，如 1,2；回车=全部）"
   if ([string]::IsNullOrWhiteSpace($c)) { $c = "0" }
   $want = @()
@@ -53,7 +53,7 @@ if ($needInstall) {
       "zai" { Write-Host "    key: https://open.bigmodel.cn 控制台→API Keys；充值→充值/套餐" }
       "deepseek" { Write-Host "    key: https://platform.deepseek.com →API Keys；充值→顶部充值" }
       "minimax" { Write-Host "    key: https://platform.minimaxi.com →API Keys；充值→费用中心" }
-      "dashscope" { Write-Host "    key: https://bailian.console.aliyun.com →API-KEY管理；充值→费用中心（即 阿里云百炼/DashScope/Qwen）" }
+      "dashscope" { Write-Host "    key: https://bailian.console.aliyun.com →API-KEY管理；充值→费用中心（即 Qwen/阿里云百炼/DashScope）" }
     }
     $key = Read-Host "    粘贴 API Key（不可见属正常）"
     if ([string]::IsNullOrWhiteSpace($key)) { Write-Host "    跳过" -ForegroundColor Yellow; continue }
@@ -99,17 +99,29 @@ if ($needInstall) {
 # ---- 切换菜单 ----
 Write-Host ""
 Write-Host "================= 切换模型通道 =================" -ForegroundColor Green
-Write-Host "  g) GPT（默认）   1) 智谱   2) DeepSeek   3) MiniMax   4) 通义" -ForegroundColor Cyan
-$ch = Read-Host "  选择"
+Write-Host "  g) ChatGPT（默认）   1) glm   2) DeepSeek   3) MiniMax   4) Qwen" -ForegroundColor Cyan
+$ch = Read-Host "  第一步：选平台"
 $topProvider = ""; $topModel = ""; $topCatalog = ""
+$idx = -1
 
 switch ($ch) {
   "g" { $topProvider = ""; $topModel = ""; $topCatalog = "" }
-  "1" { $topProvider = "zai"; $topModel = "glm-5.3-flash"; $topCatalog = Join-Path $catalogDir "zai.json" }
-  "2" { $topProvider = "deepseek"; $topModel = "deepseek-flash"; $topCatalog = Join-Path $catalogDir "deepseek.json" }
-  "3" { $topProvider = "minimax"; $topModel = "MiniMax-M3"; $topCatalog = Join-Path $catalogDir "minimax.json" }
-  "4" { $topProvider = "dashscope"; $topModel = "qwen3-coder-flash"; $topCatalog = Join-Path $catalogDir "dashscope.json" }
+  "1" { $idx = 0 }
+  "2" { $idx = 1 }
+  "3" { $idx = 2 }
+  "4" { $idx = 3 }
   default { Write-Host "无效选择"; pause; exit 1 }
+}
+
+if ($idx -ge 0) {
+  $p = $providers[$idx]
+  Write-Host "  $($p.name) 第二步：选默认档" -ForegroundColor Cyan
+  Write-Host "    f) fast 快速档（推荐·省额度）—— $($p.fast)" -ForegroundColor Cyan
+  Write-Host "    p) pro  旗舰档（最强·费额度）—— $($p.pro)" -ForegroundColor Cyan
+  $tier = Read-Host "  选择（回车=f）"
+  $topProvider = $p.key
+  $topModel = if ($tier -eq "p" -or $tier -eq "2") { $p.pro } else { $p.fast }
+  $topCatalog = Join-Path $catalogDir $p.cat
 }
 
 $lines = Get-Content $config

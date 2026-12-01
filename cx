@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# cx —— Codex 国产模型切换器
-# 用途：在 GPT（你的 ChatGPT 账号）和多家国产模型之间一键切换
+# cx —— Codex 模型切换器
+# 用途：在 ChatGPT（你的账号）和 glm / DeepSeek / MiniMax / Qwen 之间一键切换
+# 每家提供两个默认档（fast=快速 / pro=旗舰），切换时任选
 # 注意：切换后需完全退出并重启 Codex（Cmd+Q，不是关窗口）才生效
 
 set -uo pipefail
@@ -9,35 +10,45 @@ CONFIG="${CODEX_HOME:-$HOME/.codex}/config.toml"
 CACHE="${CODEX_HOME:-$HOME/.codex}/models_cache.json"
 CATALOG_DIR="${CODEX_HOME:-$HOME/.codex}/catalogs"
 
-# 各家默认型号（如需改用旗舰版，改这里的 MODEL 即可）
-PROVIDER_GLM="zai";       MODEL_GLM="glm-5.3-flash"
-PROVIDER_DS="deepseek";   MODEL_DS="deepseek-flash"
-PROVIDER_MM="minimax";    MODEL_MM="MiniMax-M3"
-PROVIDER_QWEN="dashscope";MODEL_QWEN="qwen3-coder-flash"
+# 每家两个默认档：fast（快速·性价比）/ pro（旗舰·最强）
+PROVIDER_GLM="zai";       MODEL_GLM_FAST="glm-5.3-flash";     MODEL_GLM_PRO="glm-5.3"
+PROVIDER_DS="deepseek";   MODEL_DS_FAST="deepseek-flash";     MODEL_DS_PRO="deepseek-v4-pro"
+PROVIDER_MM="minimax";    MODEL_MM_FAST="MiniMax-M3.1-Flash"; MODEL_MM_PRO="MiniMax-M3"
+PROVIDER_QWEN="dashscope";MODEL_QWEN_FAST="qwen3-coder-flash";MODEL_QWEN_PRO="qwen3-coder-plus"
 
 show_usage() {
   cat <<'EOF'
-用法: cx [命令]
-  cx gpt    切回 GPT（你的 ChatGPT 账号，默认，完全不动）
-  cx glm    切到 智谱 GLM
-  cx ds     切到 DeepSeek
-  cx mm     切到 MiniMax
-  cx qwen   切到 通义千问（阿里云百炼）
-  cx now    查看当前使用的通道
-  cx check  体检：检测所有已配置的国产 key 是否有效、余额是否充足
+用法: cx [命令] [档位]
+  cx chatgpt            切回 ChatGPT（你的账号，默认，完全不动）  别名: cx gpt
+  cx glm  [fast|pro]    glm：fast=5.3 Flash   pro=5.3 旗舰
+  cx ds   [fast|pro]    DeepSeek：fast=V4.1 Flash   pro=V4 Pro
+  cx mm   [fast|pro]    MiniMax：fast=M3.1 Flash   pro=M3
+  cx qwen [fast|pro]    Qwen：fast=Coder Flash   pro=Coder Plus
+  cx now                查看当前通道
+  cx check              体检所有已配置 key 是否有效、余额是否充足
+
+  档位省略时，会让你在两个默认档里选（非交互环境默认用 fast）。
 EOF
 }
 
-# 从 config.toml 提取某个 provider 的 base_url / token
-extract_field() {
-  local prov="$1" field="$2"
-  awk -v p="[model_providers.${prov}]" -v f="${field}" '
-    $0 == p {inblk=1; next}
-    inblk && /^\[/ {exit}
-    inblk && index($0, f" ") == 1 {
-      s=$0; sub(/^[^=]*= */,"",s); gsub(/"/,"",s); print s; exit
-    }
-  ' "$CONFIG"
+# 选档：传入 平台显示名 / fast型号 / pro型号 / 用户给的档位参数
+pick_tier() {
+  local label="$1" fast="$2" pro="$3" arg="${4:-}"
+  case "$arg" in
+    fast|f|1) echo "$fast"; return;;
+    pro|p|2)  echo "$pro";  return;;
+  esac
+  # 非交互（APP/管道）直接用快速档
+  if [ ! -t 0 ]; then echo "$fast"; return; fi
+  echo "  $label 有两个默认档，选一个："
+  echo "    1) fast 快速档  —— $fast"
+  echo "    2) pro  旗舰档  —— $pro"
+  printf "  输入 1 或 2（回车默认 1）: "
+  read -r tier
+  case "$tier" in
+    2|pro|p) echo "$pro";;
+    *)       echo "$fast";;
+  esac
 }
 
 do_switch() {
@@ -61,7 +72,8 @@ do_switch() {
   rm -f "$CACHE"
 
   echo "✅ 已切换到 $label"
-  [ -n "$catalog" ] && echo "→ 模型下拉框将显示该家的型号清单"
+  echo "→ 当前型号: $model"
+  [ -n "$catalog" ] && echo "→ 模型下拉框里还有该家的其他型号可选"
   echo "→ 请完全退出并重启 Codex（Cmd+Q）后生效"
 }
 
@@ -70,12 +82,20 @@ cmd_now() {
   p=$(grep -m1 '^model_provider[[:space:]]*=' "$CONFIG" 2>/dev/null | sed 's/.*=[[:space:]]*"\(.*\)".*/\1/')
   m=$(grep -m1 '^model[[:space:]]*=' "$CONFIG" 2>/dev/null | sed 's/.*=[[:space:]]*"\(.*\)".*/\1/')
   c=$(grep -m1 '^model_catalog_json[[:space:]]*=' "$CONFIG" 2>/dev/null | sed 's/.*=[[:space:]]*"\(.*\)".*/\1/')
-  echo "当前通道: ${p:-GPT（默认）}${m:+ / 模型: $m}"
-  echo "模型目录: ${c:-无（用官方默认列表）}"
+  local label="$p"
+  case "$p" in
+    "")                label="ChatGPT（默认）";;
+    "$PROVIDER_GLM")   label="glm";;
+    "$PROVIDER_DS")    label="DeepSeek";;
+    "$PROVIDER_MM")    label="MiniMax";;
+    "$PROVIDER_QWEN")  label="Qwen";;
+  esac
+  echo "当前通道: ${label}${m:+ / 型号: $m}"
+  echo "模型目录: ${c:-无（ChatGPT 官方默认列表）}"
 }
 
 cmd_check() {
-  echo "开始体检（检测已配置的国产模型 key）..."
+  echo "开始体检（检测已配置的各家 key）..."
   echo "-----------------------------------------"
   local any=0
   check_one() {
@@ -99,22 +119,43 @@ cmd_check() {
       *)   echo "⚠️  $name: 连接异常（HTTP ${code:-无响应}），请检查网络/代理";;
     esac
   }
-  check_one "$PROVIDER_GLM"   "智谱 GLM"  "$MODEL_GLM"
-  check_one "$PROVIDER_DS"    "DeepSeek"  "$MODEL_DS"
-  check_one "$PROVIDER_MM"    "MiniMax"   "$MODEL_MM"
-  check_one "$PROVIDER_QWEN"  "通义千问"  "$MODEL_QWEN"
+  check_one "$PROVIDER_GLM"  "glm"      "$MODEL_GLM_FAST"
+  check_one "$PROVIDER_DS"   "DeepSeek" "$MODEL_DS_FAST"
+  check_one "$PROVIDER_MM"   "MiniMax"  "$MODEL_MM_FAST"
+  check_one "$PROVIDER_QWEN" "Qwen"     "$MODEL_QWEN_FAST"
   echo "-----------------------------------------"
   [ "$any" = "1" ] && echo "体检完成。绿色✅可放心用，红色❌请按提示处理。"
 }
 
-case "${1:-}" in
-  gpt)  do_switch "" "" "" "GPT（ChatGPT 账号，默认）";;
-  glm)  do_switch "$PROVIDER_GLM" "$MODEL_GLM" "$CATALOG_DIR/zai.json" "智谱 GLM";;
-  ds)   do_switch "$PROVIDER_DS" "$MODEL_DS" "$CATALOG_DIR/deepseek.json" "DeepSeek";;
-  mm)   do_switch "$PROVIDER_MM" "$MODEL_MM" "$CATALOG_DIR/minimax.json" "MiniMax";;
-  qwen) do_switch "$PROVIDER_QWEN" "$MODEL_QWEN" "$CATALOG_DIR/dashscope.json" "通义千问";;
+# 从 config.toml 提取某个 provider 的 base_url / token
+extract_field() {
+  local prov="$1" field="$2"
+  awk -v p="[model_providers.${prov}]" -v f="${field}" '
+    $0 == p {inblk=1; next}
+    inblk && /^\[/ {exit}
+    inblk && index($0, f" ") == 1 {
+      s=$0; sub(/^[^=]*= */,"",s); gsub(/"/,"",s); print s; exit
+    }
+  ' "$CONFIG"
+}
+
+CMD="${1:-}"; TIER="${2:-}"
+case "$CMD" in
+  chatgpt|gpt)  do_switch "" "" "" "ChatGPT（你的账号，默认）";;
+  glm)
+    M=$(pick_tier "glm" "$MODEL_GLM_FAST" "$MODEL_GLM_PRO" "$TIER")
+    do_switch "$PROVIDER_GLM" "$M" "$CATALOG_DIR/zai.json" "glm";;
+  ds)
+    M=$(pick_tier "DeepSeek" "$MODEL_DS_FAST" "$MODEL_DS_PRO" "$TIER")
+    do_switch "$PROVIDER_DS" "$M" "$CATALOG_DIR/deepseek.json" "DeepSeek";;
+  mm)
+    M=$(pick_tier "MiniMax" "$MODEL_MM_FAST" "$MODEL_MM_PRO" "$TIER")
+    do_switch "$PROVIDER_MM" "$M" "$CATALOG_DIR/minimax.json" "MiniMax";;
+  qwen)
+    M=$(pick_tier "Qwen" "$MODEL_QWEN_FAST" "$MODEL_QWEN_PRO" "$TIER")
+    do_switch "$PROVIDER_QWEN" "$M" "$CATALOG_DIR/dashscope.json" "Qwen";;
   now)  cmd_now;;
   check) cmd_check;;
   ""|-h|--help|help) show_usage;;
-  *)  echo "不认识的命令: $1"; echo; show_usage; exit 1;;
+  *)  echo "不认识的命令: $CMD"; echo; show_usage; exit 1;;
 esac

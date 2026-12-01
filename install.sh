@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ============================================================
 #  Codex-Switcher 一键安装向导
-#  帮你把国产模型（智谱/DeepSeek/MiniMax/通义千问）接入 Codex，
-#  全程不碰你原来的 GPT 通道，key 只存本机、权限仅本人可读。
+#  帮你把国产模型（glm/DeepSeek/MiniMax/Qwen）接入 Codex，
+#  全程不碰你原来的 ChatGPT 通道，key 只存本机、权限仅本人可读。
 #
 #  用法：bash install.sh
 # ============================================================
@@ -40,7 +40,7 @@ ok "已备份现有配置 → $BACKUP"
 # ---------- 3. 选渠道 ----------
 echo ""
 info "要接入哪些国产模型？（可多选，用逗号分隔，例如 1,2；直接回车 = 全部接入）"
-echo "  1) 智谱 GLM      2) DeepSeek      3) MiniMax      4) 通义千问"
+echo "  1) glm           2) DeepSeek      3) MiniMax      4) Qwen"
 printf "你的选择: "
 read -r CHOICE
 CHOICE="${CHOICE:-1,2,3,4}"
@@ -59,10 +59,10 @@ done
 
 # ---------- 4. 逐家引导 + 填 key + 验证 ----------
 declare -A DECLARED=(
-  [zai]="[model_providers.zai]|name = \"智谱 GLM\"|base_url = \"https://open.bigmodel.cn/api/v1\"|wire_api = \"responses\"|"
+  [zai]="[model_providers.zai]|name = \"glm\"|base_url = \"https://open.bigmodel.cn/api/v1\"|wire_api = \"responses\"|"
   [deepseek]="[model_providers.deepseek]|name = \"DeepSeek\"|base_url = \"https://api.deepseek.com/\"|wire_api = \"responses\"|"
   [minimax]="[model_providers.minimax]|name = \"MiniMax\"|base_url = \"https://api.minimaxi.com/v1\"|wire_api = \"responses\"|"
-  [dashscope]="[model_providers.dashscope]|name = \"通义千问\"|base_url = \"https://dashscope.aliyuncs.com/compatible-mode/v1\"|wire_api = \"responses\"|"
+  [dashscope]="[model_providers.dashscope]|name = \"Qwen\"|base_url = \"https://dashscope.aliyuncs.com/compatible-mode/v1\"|wire_api = \"responses\"|"
 )
 
 validate_key() {
@@ -80,7 +80,7 @@ for prov in "${SELECTED[@]}"; do
   echo "------------------------------------------------"
   case "$prov" in
     zai)
-      echo "${C_BOLD}智谱 GLM${C_RESET}"
+      echo "${C_BOLD}glm${C_RESET}"
       echo "  申请 key：打开 https://open.bigmodel.cn → 右上角「控制台」→ 左侧「API Keys」→ 新建并复制"
       echo "  充值：控制台 →「充值/套餐」；如果你买的是「GLM Coding Plan 编码套餐」，key 在套餐页获取"
       TEST_MODEL="glm-5.3-flash";;
@@ -93,12 +93,12 @@ for prov in "${SELECTED[@]}"; do
       echo "${C_BOLD}MiniMax${C_RESET}"
       echo "  申请 key：打开 https://platform.minimaxi.com →「接口密钥 / API Keys」→ 创建并复制"
       echo "  充值：控制台「费用中心」"
-      TEST_MODEL="MiniMax-M3";;
+      TEST_MODEL="MiniMax-M3.1-Flash";;
     dashscope)
-      echo "${C_BOLD}通义千问（阿里云百炼 / DashScope）${C_RESET}"
+      echo "${C_BOLD}Qwen（阿里云百炼 / DashScope）${C_RESET}"
       echo "  申请 key：打开 https://bailian.console.aliyun.com → 右上角头像 →「API-KEY 管理」→ 创建并复制"
       echo "  充值：控制台「费用中心」→ 充值或购买资源包"
-      echo "  （小贴士：通义千问 = Qwen = 百炼 = DashScope，都是同一家，别迷路）"
+      echo "  （小贴士：Qwen = 阿里云百炼 = DashScope，都是同一家，别迷路）"
       TEST_MODEL="qwen3-coder-flash";;
   esac
 
@@ -189,10 +189,10 @@ echo ""
 echo "================================================"
 echo "  全部完成！"
 echo "================================================"
-ok "  默认仍是 GPT，你的原配置没被动过。"
+ok "  默认仍是 ChatGPT，你的原配置没被动过。"
 echo "  切换方法："
-echo "    终端输入  cx glm / cx ds / cx mm / cx qwen  →  切换国产模型"
-echo "    终端输入  cx gpt                          →  切回 GPT"
+echo "    终端输入  cx glm / cx ds / cx mm / cx qwen  →  切换国产模型（每家 fast/pro 两档）"
+echo "    终端输入  cx chatgpt                      →  切回 ChatGPT"
 echo "    终端输入  cx check                        →  体检所有 key"
 echo "  （切换后记得 Cmd+Q 完全退出 Codex 再打开）"
 echo ""

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Codex-Switcher 一键卸载/还原脚本
-# 只移除本工具加进去的东西，不碰你原本的配置和 GPT 通道。
+# 只移除本工具加进去的东西，不碰你原本的配置和 ChatGPT 通道。
 set -u
 
 CONFIG="${CODEX_HOME:-$HOME/.codex}/config.toml"
@@ -37,11 +37,11 @@ else
       /^\[/ {skip=0}
       skip==0 {print}
     ' "$CONFIG" > "$CONFIG.tmp" && mv "$CONFIG.tmp" "$CONFIG"
-    # 如果顶层 model_provider 指向已删除的国产家，清掉它回到默认 GPT
+    # 如果顶层 model_provider 指向已删除的国产家，清掉它回到默认 ChatGPT
     grep -qE '^model_provider[[:space:]]*=[[:space:]]*"(zai|deepseek|minimax|dashscope)"' "$CONFIG" \
       && grep -v -E '^model_provider[[:space:]]*=' "$CONFIG" > "$CONFIG.tmp" && mv "$CONFIG.tmp" "$CONFIG"
     grep -v -E '^model[[:space:]]*=|^model_catalog_json[[:space:]]*=' "$CONFIG" > "$CONFIG.tmp" && mv "$CONFIG.tmp" "$CONFIG"
-    ok "已删除国产模型配置，回到 GPT 默认"
+    ok "已删除国产模型配置，回到 ChatGPT 默认"
   fi
 fi
 

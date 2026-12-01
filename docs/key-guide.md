@@ -5,12 +5,12 @@
 
 ---
 
-## 1. 智谱 GLM
+## 1. glm
 
 - **官网**：https://open.bigmodel.cn
 - **申请 key**：右上角「控制台」→ 左侧「API Keys」→「新建 API Key」→ 复制（只显示一次，记得存好）
 - **充值**：控制台 →「充值 / 套餐」。如果你买的是「GLM Coding Plan 编码套餐」，key 在套餐页单独获取
-- **省钱提示**：日常写代码选 `glm-5.3-flash`（快速版）最划算
+- **省钱提示**：日常写代码选 `glm-5.3-flash（fast 快速档）/ glm-5.3（pro 旗舰档）`（快速版）最划算
 
 ---
 
@@ -32,9 +32,9 @@
 
 ---
 
-## 4. 通义千问（阿里云百炼 / DashScope / Qwen）
+## 4. Qwen（阿里云百炼 / DashScope）
 
-> ⚠️ 这家的名字特别多：**通义千问 = Qwen = 阿里云百炼 = DashScope**，全是同一个东西，别在阿里云里绕晕。
+> ⚠️ 这家的名字特别多：**Qwen = 阿里云百炼 = DashScope**（也叫通义千问），全是同一个东西，别在阿里云里绕晕。
 
 - **官网**：https://bailian.console.aliyun.com
 - **申请 key**：右上角头像 →「API-KEY 管理」→「创建 API-KEY」→ 复制

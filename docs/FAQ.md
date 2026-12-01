@@ -4,7 +4,7 @@
 
 ---
 
-## 1. 切换后模型还是 GPT / 没变化？
+## 1. 切换后模型还是 ChatGPT / 没变化？
 
 **原因**：改完配置，Codex 不会立刻知道，得让它"重新进来一次"。
 
@@ -29,10 +29,10 @@
 **原因**：key 是有效的，但**这个平台的账户里没充钱**，或者额度用完了。
 
 **解决**：去对应平台充值（入口如下），充完在终端敲 `cx check` 再测一次：
-- 智谱：open.bigmodel.cn → 控制台 → 充值/套餐
+- glm：open.bigmodel.cn → 控制台 → 充值/套餐
 - DeepSeek：platform.deepseek.com → 顶部"充值"
 - MiniMax：platform.minimaxi.com → 费用中心
-- 通义千问：bailian.console.aliyun.com → 费用中心（充值或买资源包）
+- Qwen：bailian.console.aliyun.com → 费用中心（充值或买资源包）
 
 > 新手建议：每家先充最小金额（几块钱）试试，能跑通再决定要不要多充。
 
@@ -85,9 +85,9 @@ bash uninstall.sh
 
 ## 7. 切换后历史会话"不见了"？
 
-**原因**：Codex 按登录方式分组，切到国产通道后，旧的 GPT 会话列表会暂时隐藏，但**记录都在磁盘上，没丢**。
+**原因**：Codex 按登录方式分组，切到国产通道后，旧的 ChatGPT 会话列表会暂时隐藏，但**记录都在磁盘上，没丢**。
 
-**解决**：`cx gpt` 切回 GPT 并重启，旧会话就回来了。
+**解决**：`cx chatgpt` 切回 ChatGPT 并重启，旧会话就回来了。
 
 ---
 

@@ -31,7 +31,7 @@
           "description": "Maximum reasoning with task delegation"
         }
       ],
-      "shell_type": "unified_exec",
+      "shell_type": "shell_command",
       "visibility": "list",
       "supported_in_api": true,
       "priority": 1,
@@ -58,7 +58,7 @@
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
       "base_instructions": "You are Codex, a coding agent powered by qwen3-coder-flash. Collaborate with the user on their coding tasks.",
-      "tool_mode": "code_mode_only",
+      "tool_mode": null,
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
       "context_window": 1048576,
@@ -97,7 +97,7 @@
           "description": "Maximum reasoning with task delegation"
         }
       ],
-      "shell_type": "unified_exec",
+      "shell_type": "shell_command",
       "visibility": "list",
       "supported_in_api": true,
       "priority": 2,
@@ -124,7 +124,7 @@
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
       "base_instructions": "You are Codex, a coding agent powered by qwen3-coder-plus. Collaborate with the user on their coding tasks.",
-      "tool_mode": "code_mode_only",
+      "tool_mode": null,
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
       "context_window": 1048576,
@@ -163,7 +163,7 @@
           "description": "Maximum reasoning with task delegation"
         }
       ],
-      "shell_type": "unified_exec",
+      "shell_type": "shell_command",
       "visibility": "list",
       "supported_in_api": true,
       "priority": 3,
@@ -190,7 +190,7 @@
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
       "base_instructions": "You are Codex, a coding agent powered by qwen3.8-flash. Collaborate with the user on their coding tasks.",
-      "tool_mode": "code_mode_only",
+      "tool_mode": null,
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
       "context_window": 1048576,
@@ -229,7 +229,7 @@
           "description": "Maximum reasoning with task delegation"
         }
       ],
-      "shell_type": "unified_exec",
+      "shell_type": "shell_command",
       "visibility": "list",
       "supported_in_api": true,
       "priority": 4,
@@ -256,7 +256,7 @@
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
       "base_instructions": "You are Codex, a coding agent powered by qwen4-max. Collaborate with the user on their coding tasks.",
-      "tool_mode": "code_mode_only",
+      "tool_mode": null,
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
       "context_window": 1048576,
@@ -295,7 +295,7 @@
           "description": "Maximum reasoning with task delegation"
         }
       ],
-      "shell_type": "unified_exec",
+      "shell_type": "shell_command",
       "visibility": "list",
       "supported_in_api": true,
       "priority": 5,
@@ -322,7 +322,7 @@
       "node_repl_auto_review_required": false,
       "node_repl_disabled": false,
       "base_instructions": "You are Codex, a coding agent powered by qwen3-coder-next. Collaborate with the user on their coding tasks.",
-      "tool_mode": "code_mode_only",
+      "tool_mode": null,
       "supports_parallel_tool_calls": true,
       "supports_reasoning_summaries": true,
       "context_window": 262144,

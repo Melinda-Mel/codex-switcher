@@ -85,12 +85,14 @@ do_switch() {
 
   local filtered
   filtered=$(mktemp)
-  grep -v -E '^(model_provider|model|model_catalog_json)[[:space:]]*=' "$CONFIG" > "$filtered"
+  grep -v -E '^(model_provider|model|model_catalog_json|forced_login_method)[[:space:]]*=' "$CONFIG" > "$filtered"
 
   {
     [ -n "$model" ] && printf 'model = "%s"\n' "$model"
     [ -n "$provider" ] && printf 'model_provider = "%s"\n' "$provider"
     [ -n "$catalog" ] && printf 'model_catalog_json = "%s"\n' "$catalog"
+    # 自定义通道跳过 ChatGPT 登录；切回官方时这一行会被移除
+    [ -n "$provider" ] && printf 'forced_login_method = "api"\n'
     cat "$filtered"
   } > "$CONFIG"
   rm -f "$filtered"
